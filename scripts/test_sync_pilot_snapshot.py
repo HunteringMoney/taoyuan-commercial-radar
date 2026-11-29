@@ -40,7 +40,16 @@ class SnapshotTests(unittest.TestCase):
                                     "legal_zone_verified": False, "building_form_verified": False}}
             data = {"status": "provisional_real_location_leads_pending_verification", "screening_profile": "townhouse_first",
                     "generated_at": "2026-11-28T00:00:00Z", "candidate_count": 1, "targets": [lead],
-                    "survey_blocks": {"type": "FeatureCollection", "features": [block]}}
+                    "survey_blocks": {"type": "FeatureCollection", "features": [block]},
+                    "road_survey_point_crosscheck": {"checked_block_count": 1, "legal_verification": False},
+                    "road_survey": {"type": "FeatureCollection", "license": "ODbL; © OpenStreetMap contributors", "features": [{"type": "Feature",
+                        "geometry": {"type": "Polygon", "coordinates": [[[121, 24], [121.001, 24], [121.001, 24.001], [121, 24]]]},
+                        "properties": {"visit_order": 1, "status": "road_walk_pending_field_and_plan_review",
+                            "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
+                            "source": "https://www.openstreetmap.org/copyright",
+                            "legal_zone_verified": False, "building_form_verified": False,
+                            "visit_type": "screened_building_lead", "municipal_map_core_overlap": 0.99,
+                            "red_draft_core_overlap": 0.96, "lead_ids": [lead["id"]]} }]}}
             output.write_text(json.dumps(data))
             sync(output, report, docs)
             self.assertEqual(json.loads((docs / "pilot_scout_candidates.json").read_text())["targets"], [lead])
@@ -57,6 +66,11 @@ class SnapshotTests(unittest.TestCase):
             block["properties"]["legal_zone_verified"] = True
             output.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "wrongly claims verification"):
+                sync(output, report, docs)
+            block["properties"]["legal_zone_verified"] = False
+            data["road_survey"]["features"][0]["properties"]["municipal_map_core_overlap"] = 0.5
+            output.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "crosses excluded zone"):
                 sync(output, report, docs)
 
 

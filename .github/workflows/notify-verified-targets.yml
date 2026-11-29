@@ -16,6 +16,8 @@ on:
       - 'scripts/test_pilot_georeference.py'
       - 'scripts/test_pilot_scout.py'
       - 'scripts/pilot_scout.py'
+      - 'scripts/road_survey.py'
+      - 'scripts/test_road_survey.py'
       - 'scripts/notify_verified_targets.py'
       - 'scripts/probe_official_network.py'
       - 'scripts/refresh_pilot.py'
@@ -60,6 +62,8 @@ jobs:
         run: cd scripts && python -m unittest test_pilot_georeference.py -v
       - name: Test pilot zoning and red-mask joint filter (synthetic data only)
         run: cd scripts && python -m unittest test_pilot_scout.py -v
+      - name: Test road-bounded visit planning and residential exclusion
+        run: cd scripts && python -m unittest test_road_survey.py -v
       - name: Test provisional snapshot fail-closed publishing
         run: cd scripts && python -m unittest test_sync_pilot_snapshot.py -v
       - name: Test each selected building against public map zoning

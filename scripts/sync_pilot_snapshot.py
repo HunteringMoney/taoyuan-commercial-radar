@@ -6,6 +6,7 @@ Never writes docs/targets.json or marks a lead as a verified development site.
 import argparse
 import json
 from pathlib import Path
+from shapely.geometry import shape
 
 
 def sync(result_path, report_path, docs_dir):
@@ -16,6 +17,7 @@ def sync(result_path, report_path, docs_dir):
         "status": "failed_closed", "error": "pilot refresh did not produce a report", "checked_at": None}
     status = {"checked_at": report.get("checked_at"), "status": report.get("status"),
               "candidate_count": report.get("candidate_count"),
+              "visit_stop_count": report.get("visit_stop_count"),
               "official_verified_targets": 0, "error": report.get("error")}
     existing = docs / "pilot_scout_candidates.json"
     if existing.exists():
@@ -71,6 +73,31 @@ def sync(result_path, report_path, docs_dir):
             seen.update(members)
         if seen != lead_ids:
             raise ValueError("Not all screened leads have a survey block")
+        road_plan = data.get("road_survey") or {}
+        road_stops = road_plan.get("features")
+        if (road_plan.get("type") != "FeatureCollection" or road_plan.get("license") != "ODbL; © OpenStreetMap contributors"
+                or not isinstance(road_stops, list) or not 1 <= len(road_stops) <= 5):
+            raise ValueError("Road-bounded visit plan missing or invalid")
+        point_check = data.get("road_survey_point_crosscheck") or {}
+        if point_check.get("checked_block_count") != len(road_stops) or point_check.get("legal_verification") is not False:
+            raise ValueError("Road visit points lack public map crosscheck")
+        for rank, stop in enumerate(road_stops, 1):
+            props = stop.get("properties") or {}
+            geom = shape(stop.get("geometry"))
+            if geom.is_empty or not geom.is_valid or geom.geom_type not in ("Polygon", "MultiPolygon"):
+                raise ValueError("Road visit polygon invalid")
+            if (props.get("visit_order") != rank or props.get("status") != "road_walk_pending_field_and_plan_review"
+                    or props.get("boundary_basis") != "osm_road_centerlines_not_cadastral_or_legal_boundary"
+                    or props.get("source") != "https://www.openstreetmap.org/copyright"):
+                raise ValueError("Road visit source or order invalid")
+            if props.get("legal_zone_verified") is not False or props.get("building_form_verified") is not False:
+                raise ValueError("Road visit wrongly claims verification")
+            if props.get("visit_type") not in {"screened_building_lead", "data_gap_sample"}:
+                raise ValueError("Road visit type invalid")
+            if not 0.98 <= props.get("municipal_map_core_overlap", 0) <= 1 or not 0.95 <= props.get("red_draft_core_overlap", 0) <= 1:
+                raise ValueError("Road visit crosses excluded zone")
+            if not set(props.get("lead_ids") or []) <= lead_ids:
+                raise ValueError("Road visit references unknown building lead")
         existing.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         status["last_candidate_generated_at"] = data.get("generated_at")
     (docs / "pilot_refresh_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

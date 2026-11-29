@@ -20,6 +20,7 @@ from shapely.geometry import Polygon, mapping, shape
 from shapely.ops import transform
 
 from pilot_scout import ALLOWED_BUILDING_TAGS, build
+from road_survey import build_road_survey
 
 MAP_BASE = "https://urplanning.tycg.gov.tw/gisMap/"
 OVERPASS_ENDPOINTS = (
@@ -128,6 +129,51 @@ def fetch_osm(anchor, radius_m=350):
     raise ValueError("All OSM building endpoints failed: " + json.dumps(errors, ensure_ascii=False))
 
 
+def fetch_osm_roads(anchor, radius_m=1500):
+    lat, lon = anchor.y, anchor.x
+    south, north = lat - radius_m / 111000, lat + radius_m / 111000
+    west, east = lon - radius_m / 101000, lon + radius_m / 101000
+    query = (f'[out:json][timeout:45];way["highway"~"^(residential|living_street|service|'
+             f'unclassified|tertiary|secondary|primary|pedestrian)$"]'
+             f'({south:.7f},{west:.7f},{north:.7f},{east:.7f});out geom;')
+    errors = []
+    for endpoint in OVERPASS_ENDPOINTS:
+        try:
+            req = urllib.request.Request(endpoint, data=urllib.parse.urlencode({"data": query}).encode(), headers={
+                "User-Agent": "TaoyuanCommercialRadar/0.4 (bounded road pilot)", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=65) as response:
+                raw = response.read(8_000_000)
+            data = json.loads(raw)
+            if "elements" not in data or data.get("remark") or len(data["elements"]) < 50:
+                raise ValueError("OSM road query incomplete or unexpectedly small")
+            return data, {"endpoint": endpoint, "query": query, "response_sha256": hashlib.sha256(raw).hexdigest(),
+                          "osm_timestamp": data.get("osm3s", {}).get("timestamp_osm_base"),
+                          "license": "ODbL; © OpenStreetMap contributors", "prior_endpoint_errors": errors}
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            errors.append({"endpoint": endpoint, "error": str(exc)[:160]})
+    raise ValueError("All OSM road endpoints failed: " + json.dumps(errors, ensure_ascii=False))
+
+
+def crosscheck_survey_points(plan, opener=None, token=None, query=official_query):
+    if opener is None or token is None:
+        opener, token = official_session()
+    checks = []
+    for block in plan["features"]:
+        props = block["properties"]
+        x, y = TO_LOCAL.transform(props["longitude"], props["latitude"])
+        parcels, point_hash = query(opener, token, "GetSectLandByPoint", x=x, y=y)
+        if len(parcels) != 1 or not parcels[0].get("section") or not parcels[0].get("parno"):
+            raise ValueError("Survey point did not resolve to one parcel")
+        zone_rows, zone_hash = query(opener, token, "GetUsezoneBySectLand",
+                                     sect=parcels[0]["section"], land=parcels[0]["parno"].replace("-", ""))
+        if not zone_rows or any(row.get("zone_name") != "商業區" for row in zone_rows):
+            raise ValueError("Survey point is not commercial on public map")
+        checks.append({"block_id": props["id"], "point_lookup_sha256": point_hash,
+                       "zoning_lookup_sha256": zone_hash})
+    return {"checked_block_count": len(checks), "status": "all_visit_points_commercial_on_public_map",
+            "legal_verification": False, "checks": checks}
+
+
 def crosscheck_building_points(candidates, osm, opener=None, token=None, query=official_query):
     """Require each selected building's interior point to return commercial zoning.
 
@@ -209,6 +255,11 @@ def refresh(red_scope, output, report_path, scope_config="config/pilot_scope.jso
                               min_red_overlap=focus["min_red_overlap"],
                               allowed_building_tags=focus["eligible_osm_tags"])
         candidates["official_point_crosscheck"] = crosscheck_building_points(candidates, osm)
+        roads, roads_meta = fetch_osm_roads(anchor, radius_m=focus["search_radius_m"])
+        candidates["road_survey"] = build_road_survey(zones, red, osm, roads,
+                                                       candidates["targets"], anchor)
+        candidates["road_survey_point_crosscheck"] = crosscheck_survey_points(candidates["road_survey"])
+        candidates["osm_roads_query"] = roads_meta
         # The scout engine's standalone default points at the direct ArcGIS
         # layer. This refresh used the public city map's same-host queries.
         candidates["anchor_source"] = official_meta["map_url"]
@@ -218,6 +269,7 @@ def refresh(red_scope, output, report_path, scope_config="config/pilot_scope.jso
         Path(output).parent.mkdir(parents=True, exist_ok=True)
         Path(output).write_text(json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8")
         status.update({"status": "provisional_candidates_updated", "candidate_count": candidates["candidate_count"],
+                       "visit_stop_count": len(candidates["road_survey"]["features"]),
                        "official_source": official_meta["map_url"], "osm_source": osm_meta["endpoint"]})
         return status
     except Exception as exc:

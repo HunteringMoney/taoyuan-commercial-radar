@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:02:43.536349+00:00",
+  "generated_at": "2026-11-29T14:07:32.705233+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -128,7 +128,7 @@
           ]
         },
         "properties": {
-          "id": "walk-99c6fdd749",
+          "id": "walk-eac0aae159",
           "status": "field_survey_area_pending_plan_and_form_review",
           "source": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/2",
           "boundary_basis": "navigation_circle_around_screened_lead_not_zoning_boundary",
@@ -198,7 +198,7 @@
               ],
               [
                 121.30669760000002,
-                24.995667900000004
+                24.9956679
               ],
               [
                 121.30656759999998,
@@ -252,7 +252,7 @@
             [
               [
                 121.3130364,
-                24.9905193
+                24.990519299999995
               ],
               [
                 121.3130613,
@@ -276,7 +276,7 @@
               ],
               [
                 121.31287210000002,
-                24.9897382
+                24.989738200000005
               ],
               [
                 121.3127619,
@@ -288,11 +288,11 @@
               ],
               [
                 121.3120293,
-                24.989445099999998
+                24.9894451
               ],
               [
                 121.31193679999998,
-                24.9897319
+                24.989731899999995
               ],
               [
                 121.3118228,
@@ -308,7 +308,7 @@
               ],
               [
                 121.3123857,
-                24.990297000000005
+                24.990297
               ],
               [
                 121.3125437,
@@ -316,21 +316,21 @@
               ],
               [
                 121.3129099,
-                24.990476200000003
+                24.9904762
               ],
               [
                 121.3129692,
-                24.9904966
+                24.990496599999993
               ],
               [
                 121.3130364,
-                24.9905193
+                24.990519299999995
               ]
             ]
           ]
         },
         "properties": {
-          "id": "road-f5ae78d7c5b1",
+          "id": "road-96af6f17f41d",
           "status": "road_walk_pending_field_and_plan_review",
           "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
           "source": "https://www.openstreetmap.org/copyright",
@@ -382,7 +382,7 @@
               ],
               [
                 121.31069459999999,
-                24.996106799999996
+                24.9961068
               ],
               [
                 121.3105051,
@@ -450,7 +450,7 @@
               ],
               [
                 121.3116761,
-                24.993683199999996
+                24.9936832
               ],
               [
                 121.3116204,
@@ -462,19 +462,19 @@
               ],
               [
                 121.31183829999999,
-                24.994324
+                24.994323999999995
               ],
               [
                 121.3119533,
-                24.9943847
+                24.994384700000005
               ],
               [
                 121.3122949,
-                24.994564800000003
+                24.9945648
               ],
               [
                 121.312692,
-                24.994774200000002
+                24.9947742
               ],
               [
                 121.3128085,
@@ -482,7 +482,7 @@
               ],
               [
                 121.312917,
-                24.9944479
+                24.994447899999997
               ],
               [
                 121.31294930000001,
@@ -490,7 +490,7 @@
               ],
               [
                 121.31298950000001,
-                24.994174899999997
+                24.994174899999994
               ],
               [
                 121.31303900000002,
@@ -500,7 +500,7 @@
           ]
         },
         "properties": {
-          "id": "road-34e7b713a487",
+          "id": "road-5118f5de6831",
           "status": "road_walk_pending_field_and_plan_review",
           "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
           "source": "https://www.openstreetmap.org/copyright",
@@ -538,7 +538,7 @@
               ],
               [
                 121.3114631,
-                24.998052899999998
+                24.998052899999994
               ],
               [
                 121.31143950000002,
@@ -558,7 +558,7 @@
               ],
               [
                 121.3120736,
-                24.9979887
+                24.997988699999997
               ],
               [
                 121.31215090000002,
@@ -578,7 +578,7 @@
               ],
               [
                 121.3124704,
-                24.9973432
+                24.997343199999996
               ],
               [
                 121.31214880000002,
@@ -592,7 +592,7 @@
           ]
         },
         "properties": {
-          "id": "road-8abd3b76d1f1",
+          "id": "road-79b1838c8be9",
           "status": "road_walk_pending_field_and_plan_review",
           "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
           "source": "https://www.openstreetmap.org/copyright",
@@ -641,7 +641,7 @@
         "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
       },
       {
-        "block_id": "road-f5ae78d7c5b1",
+        "block_id": "road-96af6f17f41d",
         "point_lookup_sha256": "447b961e34f597af32e1db55c1d27ba54439fcd18b3eaa00aa18b07c88e52858",
         "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
       },
@@ -651,24 +651,29 @@
         "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
       },
       {
-        "block_id": "road-34e7b713a487",
+        "block_id": "road-5118f5de6831",
         "point_lookup_sha256": "b8f60e21bab4fe62147979695c2acdddcfed9f6bfe06c077346a4e063ceef95a",
         "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
       },
       {
-        "block_id": "road-8abd3b76d1f1",
+        "block_id": "road-79b1838c8be9",
         "point_lookup_sha256": "e51567002103cea7ce074d456d26cbb581c3d106f2ac67fe3fd8d977bb3d03db",
         "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
       }
     ]
   },
   "osm_roads_query": {
-    "endpoint": "https://overpass-api.de/api/interpreter",
+    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
     "query": "[out:json][timeout:45];way[\"highway\"~\"^(residential|living_street|service|unclassified|tertiary|secondary|primary|pedestrian)$\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "12a660e491f7816cccc8543772b213eeb3e064dc8d2e53a9092182f3d2736d67",
-    "osm_timestamp": "2026-11-29T14:01:51Z",
+    "response_sha256": "768ca7f8bdb06323a16d93f6538b527b524fd1369e01a5141767b01e88a8d845",
+    "osm_timestamp": "2026-11-27T21:21:21Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": []
+    "prior_endpoint_errors": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "error": "HTTP Error 502: Bad Gateway"
+      }
+    ]
   },
   "official_query": {
     "map_url": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",

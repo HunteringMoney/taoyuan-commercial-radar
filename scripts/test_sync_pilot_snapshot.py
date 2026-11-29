@@ -29,8 +29,10 @@ class SnapshotTests(unittest.TestCase):
             report.write_text(json.dumps({"status": "provisional_candidates_updated", "checked_at": "2026-11-28T00:00:00Z", "candidate_count": 1}))
             output = root / "candidates.json"
             lead = {"status": "pending_official_zoning_and_field_review", "legal_zone_verified": False,
-                    "parcel_no": None, "building_age": None}
-            data = {"status": "provisional_real_location_leads_pending_verification",
+                    "parcel_no": None, "building_age": None, "screening_profile": "townhouse_first",
+                    "building_form_verified": False,
+                    "building_tag_evidence": [{"osm_id": 123, "building": "yes", "building:levels": None}]}
+            data = {"status": "provisional_real_location_leads_pending_verification", "screening_profile": "townhouse_first",
                     "generated_at": "2026-11-28T00:00:00Z", "candidate_count": 1, "targets": [lead]}
             output.write_text(json.dumps(data))
             sync(output, report, docs)
@@ -38,6 +40,11 @@ class SnapshotTests(unittest.TestCase):
             lead["legal_zone_verified"] = True
             output.write_text(json.dumps(data))
             with self.assertRaises(ValueError):
+                sync(output, report, docs)
+            lead["legal_zone_verified"] = False
+            lead["building_tag_evidence"][0]["building"] = "apartments"
+            output.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "excluded or missing building tags"):
                 sync(output, report, docs)
 
 

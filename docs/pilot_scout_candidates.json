@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T09:35:14.633345+00:00",
+  "generated_at": "2026-11-29T05:12:59.919446+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -7,33 +7,71 @@
     121.31213676,
     24.99562065
   ],
-  "pilot_radius_m": 350,
+  "pilot_radius_m": 1500,
   "municipal_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
+  "screening_profile": "townhouse_first",
+  "building_form_rule": "OSM detached,house,retail,semidetached_house,terrace,yes; 25-250 m2 roof footprint; no known >4 levels or >18 m height; shape unverified",
   "osm_source": "https://www.openstreetmap.org/copyright",
-  "osm_ways_in_export": 87,
-  "commercial_polygons_selected": 35,
+  "osm_ways_in_export": 1567,
+  "commercial_polygons_selected": 99,
   "red_scope_rule": "at least 95% footprint overlap; 100% inside municipal commercial polygon",
-  "buildings_wholly_inside_commercial_and_radius": 9,
-  "candidate_count": 1,
+  "buildings_wholly_inside_commercial_and_radius": 2,
+  "candidate_count": 2,
   "targets": [
     {
-      "id": "scout-001",
-      "latitude": 24.9961143,
-      "longitude": 121.3126472,
-      "building_footprint_count": 5,
-      "approx_total_roof_footprint_m2": 2433.9,
+      "id": "scout-osm-615424021",
+      "latitude": 24.9902393,
+      "longitude": 121.3127758,
+      "building_footprint_count": 1,
+      "approx_total_roof_footprint_m2": 230.8,
       "status": "pending_official_zoning_and_field_review",
       "zone_basis": "municipal GIS live layer and registered screenshot draft; legal plan version pending",
       "source_building_ids": [
-        1302296904,
-        1302296905,
-        1302296906,
-        1431640359,
-        1431640360
+        615424021
       ],
-      "reason": "相鄰建物輪廓集中，值得現場確認屋齡、道路與地號",
+      "reason": "小型非公寓建物輪廓；需現勘確認是否為透天或街屋，以及地籍、屋齡與道路條件",
       "disclaimer": "非土地面積、非地籍基地、非危老資格或開發可行性認證",
-      "maps_url": "https://www.openstreetmap.org/?mlat=24.9961143&mlon=121.3126472#map=18/24.9961143/121.3126472",
+      "screening_profile": "townhouse_first",
+      "building_form_verified": false,
+      "building_form_status": "透天或街屋型態待查",
+      "building_tag_evidence": [
+        {
+          "osm_id": 615424021,
+          "building": "retail",
+          "building:levels": "2"
+        }
+      ],
+      "maps_url": "https://www.openstreetmap.org/?mlat=24.9902393&mlon=121.3127758#map=18/24.9902393/121.3127758",
+      "building_source": "OpenStreetMap contributors (ODbL)",
+      "building_source_url": "https://www.openstreetmap.org/copyright",
+      "parcel_no": null,
+      "building_age": null,
+      "legal_zone_verified": false
+    },
+    {
+      "id": "scout-osm-421999740",
+      "latitude": 24.9958364,
+      "longitude": 121.3068348,
+      "building_footprint_count": 1,
+      "approx_total_roof_footprint_m2": 79.9,
+      "status": "pending_official_zoning_and_field_review",
+      "zone_basis": "municipal GIS live layer and registered screenshot draft; legal plan version pending",
+      "source_building_ids": [
+        421999740
+      ],
+      "reason": "小型非公寓建物輪廓；需現勘確認是否為透天或街屋，以及地籍、屋齡與道路條件",
+      "disclaimer": "非土地面積、非地籍基地、非危老資格或開發可行性認證",
+      "screening_profile": "townhouse_first",
+      "building_form_verified": false,
+      "building_form_status": "透天或街屋型態待查",
+      "building_tag_evidence": [
+        {
+          "osm_id": 421999740,
+          "building": "yes",
+          "building:levels": null
+        }
+      ],
+      "maps_url": "https://www.openstreetmap.org/?mlat=24.9958364&mlon=121.3068348#map=18/24.9958364/121.3068348",
       "building_source": "OpenStreetMap contributors (ODbL)",
       "building_source_url": "https://www.openstreetmap.org/copyright",
       "parcel_no": null,
@@ -48,34 +86,19 @@
     "Field review"
   ],
   "official_point_crosscheck": {
-    "checked_building_count": 5,
+    "checked_building_count": 2,
     "status": "all_points_commercial_on_public_map",
     "legal_verification": false,
     "checks": [
       {
-        "building_id": 1302296904,
-        "point_lookup_sha256": "55bbd2a9f7629576e79906368e885a24810edece20a0fffde57d54e2578d4186",
-        "zoning_lookup_sha256": "78cc0c01428b4b5e40c8d06ce77f47cd00ea036062869de6090ae005812c08a0"
+        "building_id": 615424021,
+        "point_lookup_sha256": "eca2da4623a15c8d0f13c6a6c919673ee5006b9ca7bb840e1e4b59de3a579f1b",
+        "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
       },
       {
-        "building_id": 1302296905,
-        "point_lookup_sha256": "55bbd2a9f7629576e79906368e885a24810edece20a0fffde57d54e2578d4186",
-        "zoning_lookup_sha256": "78cc0c01428b4b5e40c8d06ce77f47cd00ea036062869de6090ae005812c08a0"
-      },
-      {
-        "building_id": 1302296906,
-        "point_lookup_sha256": "55bbd2a9f7629576e79906368e885a24810edece20a0fffde57d54e2578d4186",
-        "zoning_lookup_sha256": "78cc0c01428b4b5e40c8d06ce77f47cd00ea036062869de6090ae005812c08a0"
-      },
-      {
-        "building_id": 1431640359,
-        "point_lookup_sha256": "34285657e7df1e6101ececaede3014619a9b4314aeb2a22f9db47d987c163102",
-        "zoning_lookup_sha256": "78cc0c01428b4b5e40c8d06ce77f47cd00ea036062869de6090ae005812c08a0"
-      },
-      {
-        "building_id": 1431640360,
-        "point_lookup_sha256": "0bae2e1e78c49d729df6960bb68d0421c1d02bb50e35fd2b825dd1770b9805ee",
-        "zoning_lookup_sha256": "2d16284e8d213b08a9c504d1fcf3cfea8a058ff63d8e96cf808fab739d50a9f1"
+        "building_id": 421999740,
+        "point_lookup_sha256": "3b165de15ad8eb9b6858ddbca333ca650a05eb82628dad08942fde6e3662dcdb",
+        "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
       }
     ]
   },
@@ -98,9 +121,9 @@
   },
   "osm_query": {
     "endpoint": "https://overpass-api.de/api/interpreter",
-    "query": "[out:json][timeout:45];way[\"building\"](24.9924675,121.3086714,24.9987738,121.3156021);out geom;",
-    "response_sha256": "abaa7fd37b001f8073fdd1cb202a86746517724db2463d3d77ff91f5f4ab0f11",
-    "osm_timestamp": "2026-11-28T09:33:51Z",
+    "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
+    "response_sha256": "7381db326e30b8fa8775b97898e12c2d945402a08d1d79d707f81e65f060bea7",
+    "osm_timestamp": "2026-11-29T05:11:51Z",
     "license": "ODbL; © OpenStreetMap contributors",
     "prior_endpoint_errors": []
   }

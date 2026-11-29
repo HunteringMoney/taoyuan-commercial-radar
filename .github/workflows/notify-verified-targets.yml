@@ -22,6 +22,7 @@ on:
       - 'scripts/test_refresh_pilot.py'
       - 'scripts/sync_pilot_snapshot.py'
       - 'scripts/test_sync_pilot_snapshot.py'
+      - 'config/pilot_scope.json'
       - 'docs/index.html'
       - '.github/workflows/notify-verified-targets.yml'
   schedule:

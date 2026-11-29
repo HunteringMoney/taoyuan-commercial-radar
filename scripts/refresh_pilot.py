@@ -19,7 +19,7 @@ from shapely import wkt
 from shapely.geometry import Polygon, mapping, shape
 from shapely.ops import transform
 
-from pilot_scout import build
+from pilot_scout import ALLOWED_BUILDING_TAGS, build
 
 MAP_BASE = "https://urplanning.tycg.gov.tw/gisMap/"
 OVERPASS_ENDPOINTS = (
@@ -168,15 +168,46 @@ def crosscheck_building_points(candidates, osm, opener=None, token=None, query=o
             "legal_verification": False, "checks": checked}
 
 
-def refresh(red_scope, output, report_path):
+def load_focus(path):
+    scope = json.loads(Path(path).read_text(encoding="utf-8"))
+    focus = scope.get("development_focus") or {}
+    allowed = set(focus.get("eligible_osm_tags") or [])
+    if focus.get("profile") != "townhouse_first" or focus.get("building_form_verified") is not False:
+        raise ValueError("Pilot focus must remain unverified townhouse-first")
+    if not allowed or not allowed <= ALLOWED_BUILDING_TAGS or "apartments" in allowed:
+        raise ValueError("Pilot focus includes unsupported building tags")
+    if not 1 <= focus.get("min_buildings_per_lead", 0) <= 3:
+        raise ValueError("Invalid minimum building count")
+    if not 1400 <= focus.get("search_radius_m", 0) <= 1500:
+        raise ValueError("Search radius must cover the calibrated screenshot")
+    low, high = focus.get("roof_footprint_m2_trial_range", [0, 0])
+    if not 20 <= low < high <= 250 or not 1 <= focus.get("max_known_levels", 0) <= 4:
+        raise ValueError("Invalid low-rise footprint rule")
+    if not 1 <= focus.get("max_known_height_m", 0) <= 18:
+        raise ValueError("Invalid building height rule")
+    if not 0.95 <= focus.get("min_red_overlap", 0) <= 1:
+        raise ValueError("Red scope overlap rule is too permissive")
+    return focus
+
+
+def refresh(red_scope, output, report_path, scope_config="config/pilot_scope.json"):
     status = {"checked_at": dt.datetime.now(dt.timezone.utc).isoformat(),
               "status": "failed_closed", "published_official_targets": 0}
     try:
+        focus = load_focus(scope_config)
         zones, parcel, official_meta = fetch_official()
         anchor = shape(parcel["features"][0]["geometry"]).centroid
-        osm, osm_meta = fetch_osm(anchor)
+        osm, osm_meta = fetch_osm(anchor, radius_m=focus["search_radius_m"])
         red = json.loads(Path(red_scope).read_text(encoding="utf-8"))
-        _, candidates = build(zones, parcel, osm, red)
+        _, candidates = build(zones, parcel, osm, red,
+                              radius_m=focus["search_radius_m"],
+                              min_buildings=focus["min_buildings_per_lead"],
+                              min_roof_m2=focus["roof_footprint_m2_trial_range"][0],
+                              max_roof_m2=focus["roof_footprint_m2_trial_range"][1],
+                              max_known_levels=focus["max_known_levels"],
+                              max_known_height_m=focus["max_known_height_m"],
+                              min_red_overlap=focus["min_red_overlap"],
+                              allowed_building_tags=focus["eligible_osm_tags"])
         candidates["official_point_crosscheck"] = crosscheck_building_points(candidates, osm)
         # The scout engine's standalone default points at the direct ArcGIS
         # layer. This refresh used the public city map's same-host queries.
@@ -200,10 +231,11 @@ def refresh(red_scope, output, report_path):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--red-scope", default="docs/pilot_red_draft.geojson")
+    p.add_argument("--scope-config", default="config/pilot_scope.json")
     p.add_argument("--output", required=True)
     p.add_argument("--report", required=True)
     args = p.parse_args()
-    print(json.dumps(refresh(args.red_scope, args.output, args.report), ensure_ascii=False))
+    print(json.dumps(refresh(args.red_scope, args.output, args.report, args.scope_config), ensure_ascii=False))
 
 
 if __name__ == "__main__":

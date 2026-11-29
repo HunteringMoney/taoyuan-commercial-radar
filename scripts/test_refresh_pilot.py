@@ -1,8 +1,11 @@
 import unittest
+import json
+import tempfile
+from pathlib import Path
 
 from shapely.geometry import box
 
-from refresh_pilot import crosscheck_building_points
+from refresh_pilot import crosscheck_building_points, load_focus
 
 
 class PublicMapCrosscheckTests(unittest.TestCase):
@@ -45,6 +48,20 @@ class PublicMapCrosscheckTests(unittest.TestCase):
         result = crosscheck_building_points({"targets": []}, self.osm, object(), "test", query)
         self.assertEqual(result["checked_building_count"], 0)
         self.assertEqual(result["status"], "no_selected_buildings")
+
+    def test_townhouse_config_rejects_apartment_profile(self):
+        focus = {"profile": "townhouse_first", "building_form_verified": False,
+                 "eligible_osm_tags": ["house", "retail"], "min_buildings_per_lead": 1,
+                 "search_radius_m": 1500, "roof_footprint_m2_trial_range": [25, 250],
+                 "max_known_levels": 4, "max_known_height_m": 18, "min_red_overlap": 0.95}
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "scope.json"
+            path.write_text(json.dumps({"development_focus": focus}))
+            self.assertEqual(load_focus(path)["profile"], "townhouse_first")
+            focus["eligible_osm_tags"].append("apartments")
+            path.write_text(json.dumps({"development_focus": focus}))
+            with self.assertRaisesRegex(ValueError, "unsupported building tags"):
+                load_focus(path)
 
 
 if __name__ == "__main__":

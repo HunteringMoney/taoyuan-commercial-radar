@@ -33,11 +33,20 @@ def sync(result_path, report_path, docs_dir):
             raise ValueError("Candidate count mismatch")
         if data.get("status") != "provisional_real_location_leads_pending_verification":
             raise ValueError("Candidate output has wrong verification state")
+        if data.get("screening_profile") != "townhouse_first":
+            raise ValueError("Candidate output is not from townhouse-first screening")
         for lead in leads:
             if lead.get("legal_zone_verified") is not False or lead.get("parcel_no") is not None or lead.get("building_age") is not None:
                 raise ValueError("Candidate wrongly claims legal zoning, parcel, or age")
             if lead.get("status") != "pending_official_zoning_and_field_review":
                 raise ValueError("Candidate is missing pending-review status")
+            if lead.get("screening_profile") != "townhouse_first" or lead.get("building_form_verified") is not False:
+                raise ValueError("Candidate wrongly claims a verified building form")
+            tags = lead.get("building_tag_evidence")
+            if not isinstance(tags, list) or not tags or any(
+                    entry.get("building") not in {"house", "terrace", "detached", "semidetached_house", "yes", "retail"}
+                    for entry in tags):
+                raise ValueError("Candidate has excluded or missing building tags")
         existing.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         status["last_candidate_generated_at"] = data.get("generated_at")
     (docs / "pilot_refresh_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

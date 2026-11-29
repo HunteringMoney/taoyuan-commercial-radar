@@ -47,6 +47,30 @@ def sync(result_path, report_path, docs_dir):
                     entry.get("building") not in {"house", "terrace", "detached", "semidetached_house", "yes", "retail"}
                     for entry in tags):
                 raise ValueError("Candidate has excluded or missing building tags")
+        blocks = data.get("survey_blocks")
+        if not isinstance(blocks, dict) or blocks.get("type") != "FeatureCollection" or not isinstance(blocks.get("features"), list):
+            raise ValueError("Survey block collection missing")
+        if len(blocks["features"]) > len(leads):
+            raise ValueError("More recommended blocks than screened leads")
+        lead_ids = {lead["id"] for lead in leads}
+        seen = set()
+        for rank, block in enumerate(blocks["features"], 1):
+            props = block.get("properties") or {}
+            members = props.get("lead_ids")
+            geom = block.get("geometry") or {}
+            if block.get("type") != "Feature" or geom.get("type") != "Point" or props.get("visit_order") != rank:
+                raise ValueError("Survey block geometry or visit order missing")
+            if (geom.get("coordinates") != [props.get("longitude"), props.get("latitude")]
+                    or props.get("visit_radius_m") != 100
+                    or props.get("boundary_basis") != "navigation_circle_around_screened_lead_not_zoning_boundary"):
+                raise ValueError("Survey block is not a limited navigation circle")
+            if props.get("status") != "field_survey_area_pending_plan_and_form_review" or props.get("legal_zone_verified") is not False or props.get("building_form_verified") is not False:
+                raise ValueError("Survey block wrongly claims verification")
+            if not isinstance(members, list) or not members or not set(members) <= lead_ids or seen.intersection(members):
+                raise ValueError("Survey block references missing or duplicate leads")
+            seen.update(members)
+        if seen != lead_ids:
+            raise ValueError("Not all screened leads have a survey block")
         existing.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         status["last_candidate_generated_at"] = data.get("generated_at")
     (docs / "pilot_refresh_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

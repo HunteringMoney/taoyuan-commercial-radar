@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T08:19:39.804285+00:00",
+  "generated_at": "2026-11-29T13:42:19.674129+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -79,6 +79,83 @@
       "legal_zone_verified": false
     }
   ],
+  "survey_blocks": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            121.3127758,
+            24.9902393
+          ]
+        },
+        "properties": {
+          "id": "walk-c19da984f3",
+          "status": "field_survey_area_pending_plan_and_form_review",
+          "source": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/2",
+          "boundary_basis": "navigation_circle_around_screened_lead_not_zoning_boundary",
+          "visit_radius_m": 100,
+          "legal_zone_verified": false,
+          "building_form_verified": false,
+          "priority_basis": "OSM 有低樓層標記",
+          "priority_order": 1,
+          "lead_count": 1,
+          "lead_ids": [
+            "scout-osm-615424021"
+          ],
+          "building_footprint_count": 1,
+          "latitude": 24.9902393,
+          "longitude": 121.3127758,
+          "field_checklist": [
+            "現場確認是否為連續透天或街屋",
+            "確認實際出入口與臨路條件",
+            "逐筆核對地號及最新都市計畫分區",
+            "記錄空屋、使用現況與可整合性"
+          ],
+          "disclaimer": "100 公尺走訪圈可能含非商業區；僅查市府圖台商業區，非地籍基地或開發認證",
+          "visit_order": 1
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            121.3068348,
+            24.9958364
+          ]
+        },
+        "properties": {
+          "id": "walk-99c6fdd749",
+          "status": "field_survey_area_pending_plan_and_form_review",
+          "source": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/2",
+          "boundary_basis": "navigation_circle_around_screened_lead_not_zoning_boundary",
+          "visit_radius_m": 100,
+          "legal_zone_verified": false,
+          "building_form_verified": false,
+          "priority_basis": "僅有小型建物輪廓",
+          "priority_order": 2,
+          "lead_count": 1,
+          "lead_ids": [
+            "scout-osm-421999740"
+          ],
+          "building_footprint_count": 1,
+          "latitude": 24.9958364,
+          "longitude": 121.3068348,
+          "field_checklist": [
+            "現場確認是否為連續透天或街屋",
+            "確認實際出入口與臨路條件",
+            "逐筆核對地號及最新都市計畫分區",
+            "記錄空屋、使用現況與可整合性"
+          ],
+          "disclaimer": "100 公尺走訪圈可能含非商業區；僅查市府圖台商業區，非地籍基地或開發認證",
+          "visit_order": 2
+        }
+      }
+    ]
+  },
   "pending": [
     "Independent review of the seven screenshot control points",
     "Official plan effective version and zoning crosscheck",

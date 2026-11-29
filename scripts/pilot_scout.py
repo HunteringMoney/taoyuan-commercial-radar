@@ -6,10 +6,11 @@ not certify the current legal plan, cadastral site, age, or developability.
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
 
-from shapely.geometry import Polygon, mapping, shape
+from shapely.geometry import Point, Polygon, mapping, shape
 from shapely.ops import unary_union
 
 from candidate_discovery import discover, xy_to_meters
@@ -21,6 +22,56 @@ POSSIBLE_SHOPHOUSE_TAGS = {"yes", "retail"}
 ALLOWED_BUILDING_TAGS = HOUSE_LIKE_TAGS | POSSIBLE_SHOPHOUSE_TAGS
 MIN_ROOF_M2 = 25
 MAX_ROOF_M2 = 250
+
+
+def plan_survey_blocks(zones, leads):
+    """Group leads by municipal commercial polygon for an ordered field visit.
+
+    The point and walk radius are navigation guides, not cadastral or legal blocks.
+    Municipal polygons are used only in memory to group leads, never published
+    while reuse rights remain unresolved. Only areas containing a screened lead
+    are recommended; data-poor areas
+    must not be presented as lower quality development opportunities.
+    """
+    groups = {}
+    for lead in leads:
+        point = Point(lead["longitude"], lead["latitude"])
+        containing = [(i, shape(zone["geometry"])) for i, zone in enumerate(zones)
+                      if shape(zone["geometry"]).covers(point)]
+        if not containing:
+            raise ValueError("Survey lead is outside municipal commercial geometry")
+        index, zone = min(containing, key=lambda item: item[1].area)
+        groups.setdefault(index, {"zone": zone, "leads": []})["leads"].append(lead)
+    blocks = []
+    for group in groups.values():
+        members = group["leads"]
+        lead = min(members, key=lambda item: item["id"])
+        tags = [entry for member in members for entry in member["building_tag_evidence"]]
+        explicit_house = any(t["building"] in HOUSE_LIKE_TAGS for t in tags)
+        known_lowrise = any(t.get("building:levels") is not None for t in tags)
+        evidence_band = "OSM 明確標示住宅型態" if explicit_house else (
+            "OSM 有低樓層標記" if known_lowrise else "僅有小型建物輪廓")
+        # Evidence completeness orders the walk list; it is not a development score.
+        priority = 0 if explicit_house else (1 if known_lowrise else 2)
+        canonical = json.dumps(mapping(group["zone"]), sort_keys=True)
+        block_id = "walk-" + hashlib.sha256(canonical.encode()).hexdigest()[:10]
+        blocks.append({"type": "Feature", "geometry": mapping(Point(lead["longitude"], lead["latitude"])), "properties": {
+            "id": block_id, "status": "field_survey_area_pending_plan_and_form_review",
+            "source": MUNICIPAL_URL, "boundary_basis": "navigation_circle_around_screened_lead_not_zoning_boundary",
+            "visit_radius_m": 100,
+            "legal_zone_verified": False, "building_form_verified": False,
+            "priority_basis": evidence_band, "priority_order": priority,
+            "lead_count": len(members), "lead_ids": sorted(m["id"] for m in members),
+            "building_footprint_count": sum(m["building_footprint_count"] for m in members),
+            "latitude": lead["latitude"], "longitude": lead["longitude"],
+            "field_checklist": ["現場確認是否為連續透天或街屋", "確認實際出入口與臨路條件",
+                                "逐筆核對地號及最新都市計畫分區", "記錄空屋、使用現況與可整合性"],
+            "disclaimer": "100 公尺走訪圈可能含非商業區；僅查市府圖台商業區，非地籍基地或開發認證"}})
+    blocks.sort(key=lambda f: (f["properties"]["priority_order"],
+                               -f["properties"]["lead_count"], f["properties"]["id"]))
+    for rank, block in enumerate(blocks, 1):
+        block["properties"]["visit_order"] = rank
+    return {"type": "FeatureCollection", "features": blocks}
 
 
 def build(zoning, parcel, osm, red_scope, radius_m=1500, min_buildings=1,
@@ -128,6 +179,7 @@ def build(zoning, parcel, osm, red_scope, radius_m=1500, min_buildings=1,
               "red_scope_rule": f"at least {min_red_overlap:.0%} footprint overlap; 100% inside municipal commercial polygon",
               "buildings_wholly_inside_commercial_and_radius": len(buildings),
               "candidate_count": len(leads), "targets": leads,
+              "survey_blocks": plan_survey_blocks(zones, leads),
               "pending": ["Independent review of the seven screenshot control points", "Official plan effective version and zoning crosscheck", "Cadastral boundaries for each group", "Field review"]}
     return scope, report
 

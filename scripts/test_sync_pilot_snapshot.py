@@ -28,12 +28,19 @@ class SnapshotTests(unittest.TestCase):
             report = root / "report.json"
             report.write_text(json.dumps({"status": "provisional_candidates_updated", "checked_at": "2026-11-28T00:00:00Z", "candidate_count": 1}))
             output = root / "candidates.json"
-            lead = {"status": "pending_official_zoning_and_field_review", "legal_zone_verified": False,
+            lead = {"id": "scout-osm-123", "status": "pending_official_zoning_and_field_review", "legal_zone_verified": False,
                     "parcel_no": None, "building_age": None, "screening_profile": "townhouse_first",
                     "building_form_verified": False,
                     "building_tag_evidence": [{"osm_id": 123, "building": "yes", "building:levels": None}]}
+            block = {"type": "Feature", "geometry": {"type": "Point", "coordinates": [121, 24]},
+                     "properties": {"visit_order": 1, "lead_ids": [lead["id"]],
+                                    "longitude": 121, "latitude": 24, "visit_radius_m": 100,
+                                    "boundary_basis": "navigation_circle_around_screened_lead_not_zoning_boundary",
+                                    "status": "field_survey_area_pending_plan_and_form_review",
+                                    "legal_zone_verified": False, "building_form_verified": False}}
             data = {"status": "provisional_real_location_leads_pending_verification", "screening_profile": "townhouse_first",
-                    "generated_at": "2026-11-28T00:00:00Z", "candidate_count": 1, "targets": [lead]}
+                    "generated_at": "2026-11-28T00:00:00Z", "candidate_count": 1, "targets": [lead],
+                    "survey_blocks": {"type": "FeatureCollection", "features": [block]}}
             output.write_text(json.dumps(data))
             sync(output, report, docs)
             self.assertEqual(json.loads((docs / "pilot_scout_candidates.json").read_text())["targets"], [lead])
@@ -45,6 +52,11 @@ class SnapshotTests(unittest.TestCase):
             lead["building_tag_evidence"][0]["building"] = "apartments"
             output.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "excluded or missing building tags"):
+                sync(output, report, docs)
+            lead["building_tag_evidence"][0]["building"] = "yes"
+            block["properties"]["legal_zone_verified"] = True
+            output.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "wrongly claims verification"):
                 sync(output, report, docs)
 
 

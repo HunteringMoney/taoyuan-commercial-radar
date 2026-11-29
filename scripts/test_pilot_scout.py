@@ -1,6 +1,6 @@
 import unittest
 
-from shapely.geometry import box, mapping
+from shapely.geometry import box, mapping, shape
 
 from pilot_scout import build
 
@@ -37,6 +37,14 @@ class PilotScoutTests(unittest.TestCase):
         self.assertFalse(lead["legal_zone_verified"])
         self.assertIsNone(lead["parcel_no"])
         self.assertIsNone(lead["building_age"])
+        blocks = report["survey_blocks"]["features"]
+        self.assertEqual(len(blocks), 1)
+        self.assertEqual(blocks[0]["properties"]["visit_order"], 1)
+        self.assertEqual(blocks[0]["properties"]["lead_ids"], ["scout-osm-1"])
+        self.assertFalse(blocks[0]["properties"]["legal_zone_verified"])
+        self.assertEqual(blocks[0]["geometry"]["type"], "Point")
+        self.assertTrue(box(121.31, 24.99, 121.311, 24.991).covers(shape(blocks[0]["geometry"])))
+        self.assertEqual(blocks[0]["properties"]["visit_radius_m"], 100)
 
     def test_townhouse_profile_excludes_apartment_towers_and_large_roofs(self):
         commercial = {"type": "FeatureCollection", "features": [feature(
@@ -58,6 +66,18 @@ class PilotScoutTests(unittest.TestCase):
         self.assertEqual(lead["id"], "scout-osm-4")
         self.assertEqual(lead["screening_profile"], "townhouse_first")
         self.assertFalse(lead["building_form_verified"])
+        self.assertEqual(report["survey_blocks"]["features"][0]["properties"]["priority_basis"],
+                         "OSM 有低樓層標記")
+
+    def test_no_leads_means_no_recommended_walk_blocks(self):
+        commercial = {"type": "FeatureCollection", "features": [feature(
+            box(121.31, 24.99, 121.314, 24.994), {"LANDUSE": "商業區"})]}
+        parcel = {"type": "FeatureCollection", "features": [feature(
+            box(121.3101, 24.9901, 121.3102, 24.9902), {"LANDNO8": "00550001"})]}
+        red = {"type": "FeatureCollection", "features": [feature(
+            box(121.31, 24.99, 121.314, 24.994), {"verified_zoning_geometry": False})]}
+        _, report = build(commercial, parcel, {"elements": []}, red)
+        self.assertEqual(report["survey_blocks"]["features"], [])
 
 
 if __name__ == "__main__":

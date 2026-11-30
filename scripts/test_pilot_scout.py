@@ -27,12 +27,15 @@ class PilotScoutTests(unittest.TestCase):
             box(121.3101, 24.9901, 121.312, 24.9909), {"verified_zoning_geometry": False})]}
         ways = [osm_way(i + 1, box(121.3102 + i * 0.0001, 24.9902,
                                   121.31027 + i * 0.0001, 24.99027)) for i in range(3)]
-        ways.append(osm_way(4, box(121.3112, 24.9902, 121.31127, 24.99027)))  # residential
+        ways[1]["tags"] = {"building": "residential"}  # ambiguous use within commercial zoning
+        ways.append(osm_way(4, box(121.3112, 24.9902, 121.31127, 24.99027), {"building": "residential"}))  # actual residential zoning
         ways.append(osm_way(5, box(121.3106, 24.99087, 121.31067, 24.99094)))  # mostly outside red
         _, report = build(commercial, parcel, {"elements": ways}, red)
         self.assertEqual(report["candidate_count"], 1)
         lead = report["targets"][0]
         self.assertEqual(lead["source_building_ids"], [1, 2, 3])
+        self.assertTrue(lead["adjacent_group"])
+        self.assertEqual(lead["explicit_house_count"], 0)
         self.assertEqual(lead["id"], "scout-osm-1")
         self.assertFalse(lead["legal_zone_verified"])
         self.assertIsNone(lead["parcel_no"])

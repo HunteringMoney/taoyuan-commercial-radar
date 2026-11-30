@@ -104,10 +104,17 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
             "legal_zone_verified": False, "building_form_verified": False,
             "municipal_map_core_overlap": round(commercial_share, 3),
             "red_draft_core_overlap": round(red_share, 3),
+            "approx_road_block_area_m2": round(face.area, 1),
+            "approx_commercial_core_area_m2": round(core.intersection(city_zone).area, 1),
+            "land_screening_basis": "road_block_and_municipal_commercial_core_not_parcel_area",
             "known_apartment_or_highrise_count": highrise_count,
             "osm_building_count": len(indexes),
             "lead_ids": sorted(lead["id"] for lead in members),
             "lead_count": len(members),
+            "adjacent_group_count": sum(bool(lead.get("adjacent_group")) for lead in members),
+            "screened_footprint_count": sum(lead.get("building_footprint_count", 1) for lead in members),
+            "explicit_house_count": sum(lead.get("explicit_house_count", 0) for lead in members),
+            "known_lowrise_count": sum(lead.get("known_lowrise_count", 0) for lead in members),
             "longitude": round(center_lonlat.x, 7), "latitude": round(center_lonlat.y, 7),
             "field_checklist": ["沿街確認透天或街屋是否連續", "確認實際出入口與臨路",
                                 "核對商業區邊界及地號", "記錄是否值得二次調查"],
@@ -115,18 +122,14 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
         eligible.append((feature, core_point))
     excluded_highrise_faces = sum(item[0]["properties"]["known_apartment_or_highrise_count"] > 0
                                  for item in eligible)
-    evidence = [item for item in eligible if item[0]["properties"]["lead_count"]
-                and item[0]["properties"]["known_apartment_or_highrise_count"] == 0]
-    evidence.sort(key=lambda item: (-item[0]["properties"]["lead_count"],
-                                    item[1].distance(anchor_m)))
-    selected = evidence[:max_stops]
-    # Sample data-poor commercial cores separately. No OSM building does not
-    # mean no townhouse; these stops are explicitly exploratory.
-    exploratory = [item for item in eligible if not item[0]["properties"]["lead_count"]
-                   and item[0]["properties"]["known_apartment_or_highrise_count"] == 0
-                   and 2500 <= metric(shape(item[0]["geometry"])).area <= 20000]
-    exploratory.sort(key=lambda item: item[1].distance(anchor_m))
-    for item in exploratory:
+    land_candidates = [item for item in eligible if item[0]["properties"]["known_apartment_or_highrise_count"] == 0]
+    # Rank by zoning coverage and usable screening core; building data is supplementary.
+    land_candidates.sort(key=lambda item: (-item[0]["properties"]["municipal_map_core_overlap"],
+                                           -item[0]["properties"]["red_draft_core_overlap"],
+                                           -item[0]["properties"]["approx_commercial_core_area_m2"],
+                                           item[1].distance(anchor_m)))
+    selected = []
+    for item in land_candidates:
         if len(selected) >= max_stops:
             break
         if all(item[1].distance(other[1]) >= 180 for other in selected):
@@ -135,14 +138,14 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
         props = feature["properties"]
         props["visit_order"] = rank
         props["visit_type"] = "screened_building_lead" if props["lead_count"] else "data_gap_sample"
-        props["priority_basis"] = ("商業區內有待查小型建物輪廓" if props["lead_count"]
-                                   else "商業區道路街廓；建物資料不足，抽查補漏")
+        props["priority_basis"] = "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
     return {"type": "FeatureCollection", "features": [feature for feature, _ in selected],
             "license": "ODbL; © OpenStreetMap contributors",
             "license_url": "https://www.openstreetmap.org/copyright",
             "diagnostic": {"road_way_count": len(lines), "road_face_count": len(faces),
                            "commercial_red_core_faces": len(eligible),
-                           "evidence_faces": len(evidence),
+                           "evidence_faces": sum(bool(item[0]["properties"]["lead_count"]) for item in land_candidates),
+                           "land_candidate_faces": len(land_candidates),
                            "excluded_highrise_faces": excluded_highrise_faces,
                            "selected_stops": len(selected),
                            "sampling_rule": "10 m road-edge inset; >=98% municipal-map commercial and >=95% registered red draft; no official geometry published"}}

@@ -18,7 +18,7 @@ from candidate_discovery import discover, xy_to_meters
 MUNICIPAL_URL = "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/2"
 OSM_URL = "https://www.openstreetmap.org/copyright"
 HOUSE_LIKE_TAGS = {"house", "terrace", "detached", "semidetached_house"}
-POSSIBLE_SHOPHOUSE_TAGS = {"yes", "retail"}
+POSSIBLE_SHOPHOUSE_TAGS = {"yes", "retail", "residential"}
 ALLOWED_BUILDING_TAGS = HOUSE_LIKE_TAGS | POSSIBLE_SHOPHOUSE_TAGS
 MIN_ROOF_M2 = 25
 MAX_ROOF_M2 = 250
@@ -158,6 +158,11 @@ def build(zoning, parcel, osm, red_scope, radius_m=1500, min_buildings=1,
         lead["building_form_status"] = "透天或街屋型態待查"
         lead["building_tag_evidence"] = [{"osm_id": identifier, **building_tags[identifier]}
                                          for identifier in lead["source_building_ids"]]
+        tags = lead["building_tag_evidence"]
+        lead["explicit_house_count"] = sum(t["building"] in HOUSE_LIKE_TAGS for t in tags)
+        lead["known_lowrise_count"] = sum(t.get("building:levels") is not None for t in tags)
+        lead["adjacent_group"] = len(tags) >= 2
+        lead["evidence_status"] = "相鄰建物群待查" if lead["adjacent_group"] else "單棟線索待查"
         lead["reason"] = "小型非公寓建物輪廓；需現勘確認是否為透天或街屋，以及地籍、屋齡與道路條件"
         lead["maps_url"] = "https://www.openstreetmap.org/?mlat={latitude}&mlon={longitude}#map=18/{latitude}/{longitude}".format(**lead)
         lead["building_source"] = "OpenStreetMap contributors (ODbL)"

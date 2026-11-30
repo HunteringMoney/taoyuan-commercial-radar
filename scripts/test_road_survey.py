@@ -35,8 +35,9 @@ class RoadSurveyTests(unittest.TestCase):
         plan = build_road_survey(self.zoning, self.red, {"elements": []},
                                  self.roads, self.leads, self.anchor)
         self.assertEqual(len(plan["features"]), 5)
-        self.assertEqual(plan["features"][0]["properties"]["visit_type"], "screened_building_lead")
-        self.assertEqual(plan["features"][0]["properties"]["lead_ids"], ["scout-osm-1"])
+        self.assertTrue(all(f["properties"]["approx_commercial_core_area_m2"] > 0
+                            for f in plan["features"]))
+        self.assertEqual(plan["diagnostic"]["evidence_faces"], 1)
         self.assertTrue(any(f["properties"]["visit_type"] == "data_gap_sample"
                             for f in plan["features"]))
         self.assertTrue(all(f["geometry"]["type"] == "Polygon" and

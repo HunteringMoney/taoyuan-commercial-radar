@@ -56,7 +56,8 @@
       "detached",
       "semidetached_house",
       "yes",
-      "retail"
+      "retail",
+      "residential"
     ],
     "excluded_known_types": [
       "apartments"
@@ -70,6 +71,6 @@
     "search_radius_m": 1500,
     "min_buildings_per_lead": 1,
     "min_red_overlap": 0.95,
-    "note": "搜尋啟發式；小型 yes/retail 僅為透天或街屋型態待查，不認定建物型態、屋齡或基地。"
+    "note": "搜尋啟發式；小型 yes/retail/residential 僅為透天或街屋型態待查。residential 為建物用途標記，不是土地分區；仍須整個輪廓在商業區內。不認定建物型態、屋齡或基地。"
   }
 }

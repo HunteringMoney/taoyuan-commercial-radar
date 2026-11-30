@@ -8,7 +8,7 @@
 <main><div class="stats"><div class="panel"><div class="muted">正式驗證候選目標</div><div id="count" class="number">0</div></div><div class="panel"><div class="muted">個人待勘查紀錄</div><div id="todo" class="number">0</div></div></div>
 <section class="panel"><h2>資料與服務狀態</h2><div class="warning">已能從市府圖台取得試驗資料。下方建物群仍須確認最新法定計畫、地籍與現場狀況，不能視為已查證基地。</div><p class="muted" id="updated">正式名單：尚未產生</p><p><a href="https://urplanning.tycg.gov.tw/gisMap/" target="_blank" rel="noopener">桃園市都市計畫地理資訊服務網 ↗</a></p></section>
 <section class="panel"><h2>已驗證開發候選名單</h2><input id="search" placeholder="搜尋開發位置"><div id="targets"><p class="muted">目前沒有通過官方分區查核的候選目標。</p></div></section>
-<section class="panel"><h2>待複核走訪街廓 <span id="block_count" class="tag">0 處</span></h2><p class="muted">有小型建物線索且沒有已知公寓標記的街廓先人工複核；有公寓／高樓標記者先排除大樓；沒有 OSM 建物輪廓者僅供抽查。邊線來自 OSM 道路，市府圖台商業區與紅區草稿只做內部篩選；道路邊線不是法定分區或地籍界址。站序不是開發價值評分。<span id="road_diagnostic"></span></p><p class="muted">有 Foundi 會員可用每站的「商業區＋獨棟預查」連結查看周邊線索；搜尋半徑為 300 公尺，結果可能超過 300 筆顯示上限，也不是本站街廓內的建物或土地數。請再框選街廓、逐筆查看並對照官方圖台；「獨棟」不等於透天認證，Foundi 分區資料仍可能缺漏。</p><div id="survey_map" style="height:300px;border-radius:10px;background:#e4eee7;margin-bottom:10px"></div><div id="survey_blocks"><p class="muted">讀取勘查區塊中……</p></div></section>
+<section class="panel"><h2>待複核走訪街廓 <span id="block_count" class="tag">0 處</span></h2><p class="muted">優先依市府商業區覆蓋、紅區草稿覆蓋與街廓核心面積排序；排除已知公寓／高樓標記。建物資料僅供輔助，缺少建物資料仍可列入土地初篩。邊線來自 OSM 道路，市府圖台商業區與紅區草稿只做內部篩選；道路邊線不是法定分區或地籍界址。站序不是開發價值評分。<span id="road_diagnostic"></span></p><p class="muted">有 Foundi 會員可用每站的「商業區＋獨棟預查」連結查看周邊線索；搜尋半徑為 300 公尺，結果可能超過 300 筆顯示上限，也不是本站街廓內的建物或土地數。請再框選街廓、逐筆查看並對照官方圖台；「獨棟」不等於透天認證，Foundi 分區資料仍可能缺漏。</p><div id="survey_map" style="height:300px;border-radius:10px;background:#e4eee7;margin-bottom:10px"></div><div id="survey_blocks"><p class="muted">讀取勘查區塊中……</p></div></section>
 <section class="panel"><h2>區塊內的透天／街屋型態待查點 <span id="pilot_count" class="tag">0 筆</span></h2><p class="muted" id="pilot_status">讀取試驗掃描狀態中……</p><div id="pilot_leads"><p class="muted">尚無可顯示的待查線索。</p></div><p class="muted">依小型建物輪廓與 OSM 標記初篩，已知公寓大樓不列入。實際是否透天、地號、屋齡及開發可行性均待現勘與官方資料核對。建物輪廓：© OpenStreetMap contributors（ODbL）。</p></section>
 <section class="panel"><h2>我的街廓勘查紀錄</h2><p class="muted">出門前可先在 Foundi 框選該街廓，查看商業區與地上物線索，再決定優先走訪、待補查或暫緩。這是個人預查判斷，不代表官方分區或透天已驗證。紀錄僅儲存在本裝置瀏覽器中，不會同步其他手機。請勿輸入地主姓名或聯絡方式。</p><p class="muted" id="precheck_stats">尚無出門前預查決定。</p><p class="muted" id="field_stats">尚無現勘結果。</p>
 <label>地址或街廓</label><input id="address" placeholder="例如：桃園區○○街附近">
@@ -59,8 +59,8 @@ function drawSurveyMap(blocks){
 }
 function stopReviewLabel(p){
   if(Number(p.known_apartment_or_highrise_count)>0)return "待排除同街廓大樓；不得視為透天街廓";
-  if(Number(p.lead_count)>0)return "小型建物線索待查；優先人工複核";
-  return "缺少 OSM 建物輪廓；僅供抽查補漏";
+  if(Number(p.lead_count)>0)return "土地街廓待查；有輔助建物線索";
+  return "土地街廓待查；建物資料不足";
 }
 function showRoadSurvey(plan){
   const stops=(plan.features||[]).filter(f=>f.type==="Feature"&&["Polygon","MultiPolygon"].includes(f.geometry?.type)&&f.properties?.status==="road_walk_pending_field_and_plan_review"&&f.properties.legal_zone_verified===false&&f.properties.building_form_verified===false);
@@ -72,6 +72,7 @@ function showRoadSurvey(plan){
     let foundiUrl="https://agent.foundi.info/tool/land?location_type=latlng&llc="+encodeURIComponent(lat.toFixed(7)+","+lon.toFixed(7))+"&door_count=1&zone="+encodeURIComponent("商業區")+"&order_by=distance&distance=300m";
     return '<article><strong>第 '+esc(p.visit_order)+' 站｜'+esc(stopReviewLabel(p))+'</strong>'+
       '<p class="muted">定位：'+lat.toFixed(7)+', '+lon.toFixed(7)+' · OSM 建物輪廓 '+esc(p.osm_building_count)+' 個 · 小型建物線索 '+esc(p.lead_count)+' 處 · 公寓／高樓標記 '+esc(p.known_apartment_or_highrise_count)+' 處</p>'+
+      '<p>土地初篩：街廓核心商業區覆蓋 '+esc(Math.round(Number(p.municipal_map_core_overlap)*100))+'%；商業區核心約 '+esc(p.approx_commercial_core_area_m2??"待刷新")+' m²（非地籍面積）。</p>'+
       '<p class="muted">此範圍是 OSM 道路圍出的草圖，法定分區、地籍及透天型態均待查。</p>'+
       '<p class="muted">現場看：'+esc((p.field_checklist||[]).join('；'))+'</p>'+
       '<button class="alt" data-focus="'+esc(p.id)+'">放大這站街廓</button> <a target="_blank" rel="noopener" href="'+url+'">開啟定位地圖 ↗</a> · <a target="_blank" rel="noopener" href="'+foundiUrl+'">Foundi 商業區＋獨棟預查 ↗</a> · <a target="_blank" rel="noopener" href="https://urplanning.tycg.gov.tw/gisMap/Map.aspx">官方分區圖 ↗</a> <button class="alt" data-plan="'+esc(p.id)+'">加入我的勘查</button></article>';
@@ -95,7 +96,7 @@ Promise.all([
     const lat=Number(t.latitude),lon=Number(t.longitude),count=Number(t.building_footprint_count)||0;
     const url="https://www.openstreetmap.org/?mlat="+lat.toFixed(7)+"&mlon="+lon.toFixed(7)+"#map=18/"+lat.toFixed(7)+"/"+lon.toFixed(7);
     const tags=(t.building_tag_evidence||[]).map(x=>x.building+(x["building:levels"]?"／OSM "+x["building:levels"]+" 層":"")).join("、");
-    const review=reviews.get(t.id);
+    const review=Number(t.building_footprint_count)===1?reviews.get(t.id):undefined;
     const reviewHtml=review?'<div class="warning"><strong>人工預查：'+esc(review.decision)+'（'+esc(review.checked_at)+'）</strong><br>'+esc(review.decision_reason)+'<br>市府圖台該點顯示：'+esc(review.official_zoning_layer_observation?.landuse||"待查")+'；定位點落在地籍圖形代碼 '+esc(review.cadastral_layer_observation?.section_code||"待查")+'／'+esc(review.cadastral_layer_observation?.point_parcel_label||"待查")+'，整個 OSM 輪廓與 '+esc(review.cadastral_layer_observation?.footprint_intersecting_landno8?.length||0)+' 筆地籍圖形相交。這不是法定分區證明、基地筆數或透天認證。<br>下一步：'+esc(review.next_check)+'</div>':'<p class="muted">尚無逐點人工預查紀錄，分區、地籍及建物型態待查。</p>';
     return '<article><strong>'+esc(t.building_form_status||"建物型態待查")+'</strong><p class="muted">位置：'+lat.toFixed(7)+', '+lon.toFixed(7)+' · 建物輪廓 '+count+' 個 · OSM 標記：'+esc(tags||"未標記")+'</p><p class="muted">'+esc(t.reason||"需現勘核對建物型態、分區與地籍")+'</p>'+reviewHtml+'<a target="_blank" rel="noopener" href="'+url+'">開啟地圖 ↗</a></article>';
   }).join(""):'<p class="muted">這次掃描沒有符合透天優先條件的線索。</p>';

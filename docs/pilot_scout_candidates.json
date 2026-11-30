@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T09:29:05.048825+00:00",
+  "generated_at": "2026-11-30T15:10:37.119868+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -670,8 +670,8 @@
   "osm_query": {
     "endpoint": "https://overpass-api.de/api/interpreter",
     "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "11e137f6c57de751dc5eb39a00678d2a8166043a61b8400e24e28dd8bcfed22d",
-    "osm_timestamp": "2026-11-30T09:27:28Z",
+    "response_sha256": "f4972d06c844156cfbac46e2440f05a106bb51766a745d918165e839d31b1c2e",
+    "osm_timestamp": "2026-11-30T15:09:06Z",
     "license": "ODbL; © OpenStreetMap contributors",
     "prior_endpoint_errors": []
   }

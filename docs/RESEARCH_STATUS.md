@@ -95,6 +95,12 @@
 
 **驗收目標：** 先能輸出可重現且可檢查的「桃園區法定商業區範圍」，再啟動建物套疊與整合評分；不要把圖資連線成功等同搜尋完成。
 
+## 2026-11-30 第 1 站建物與官方圖層逐點複查
+
+- 對 [OSM way 421999740](https://www.openstreetmap.org/way/421999740) 的公開建物輪廓（`building=yes`、7 個不同頂點）查 [桃園市都市計畫 GIS 第 2 層](https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/2)：定位點回傳 `LANDUSE=商業區`、`MUPLAN=桃園市都市計畫`；建物頂點均落在同一回傳圖形內。這是圖台預查，不等於最新公告計畫或正式分區證明。
+- 同一定位點查 [市府地籍圖第 1 層](https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1)，命中地段代碼 `0008`、`3-171`（`LANDNO8=00030171`）。改以**整個 OSM 輪廓**空間相交查詢，則命中 `3-114`、`3-150`、`3-171`、`3-151` 四個地籍圖形。圖資可能有套疊誤差；這不是四筆基地、所有權或建物登記的證明，不能把中心點地號指派給整棟。
+- 鄰近 Google 街景自動定位到路口另一側，2019-03 畫面未清楚辨認目標輪廓；OSM 的 `building=yes` 也沒有透天型態資訊。故此線索狀態為**待補查**，不進正式 `docs/targets.json`。手機頁面讀取 `docs/manual_reviews.json` 顯示核對結果及下一步。
+
 ## 2026-11-30 Foundi 會員介面試查
 
 - 會員「土地」頁可用緯經度定位，亦提供框選、商業區、地上物（無／獨棟／多戶）、土地坪數與單塊／1～4 塊等篩選。本站只加入逐站開啟 Foundi 座標搜尋的連結，不擷取或公開會員資料。

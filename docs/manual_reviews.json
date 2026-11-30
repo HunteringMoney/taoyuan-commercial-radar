@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "lead_id": "scout-osm-421999740",
+      "osm_way_id": 421999740,
+      "checked_at": "2026-11-30",
+      "decision": "待補查",
+      "decision_reason": "建物型態未確認；OSM 建物輪廓與四筆市府地籍圖形相交，不能把中心點地號當作整棟基地。",
+      "official_zoning_layer_observation": {
+        "object_id": 10096,
+        "landuse": "商業區",
+        "plan_name": "桃園市都市計畫",
+        "query_basis": "OSM way 421999740 建物輪廓及中心點，EPSG:4326",
+        "legal_plan_version_verified": false,
+        "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/2"
+      },
+      "cadastral_layer_observation": {
+        "section_code": "0008",
+        "point_landno8": "00030171",
+        "point_parcel_label": "3-171",
+        "footprint_intersecting_landno8": ["00030114", "00030150", "00030171", "00030151"],
+        "parcel_to_building_match_verified": false,
+        "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1"
+      },
+      "building_form_observation": {
+        "osm_tag": "building=yes",
+        "townhouse_verified": false,
+        "streetview_result": "鄰近 2019-03 街景未能清楚辨認此 OSM 輪廓對應的建物；不得以畫面中其他大樓判定本棟型態。",
+        "source_url": "https://www.openstreetmap.org/way/421999740"
+      },
+      "formal_development_case": false,
+      "next_check": "以最新公告計畫書圖或分區證明確認分區；核對正式地籍與建物位置；現場確認是否透天或街屋。"
+    }
+  ]
+}

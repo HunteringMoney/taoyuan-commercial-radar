@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T07:35:24.461063+00:00",
+  "generated_at": "2026-11-30T09:29:05.048825+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -668,16 +668,11 @@
     "legal_verification": "pending_effective_plan_and_reuse_review"
   },
   "osm_query": {
-    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+    "endpoint": "https://overpass-api.de/api/interpreter",
     "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "e457dfdc6fa4eceb7be8f0721d26e788257bdb87fd04449fdaaa84a374539ec0",
-    "osm_timestamp": "2026-11-29T21:21:19Z",
+    "response_sha256": "11e137f6c57de751dc5eb39a00678d2a8166043a61b8400e24e28dd8bcfed22d",
+    "osm_timestamp": "2026-11-30T09:27:28Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": [
-      {
-        "endpoint": "https://overpass-api.de/api/interpreter",
-        "error": "HTTP Error 502: Bad Gateway"
-      }
-    ]
+    "prior_endpoint_errors": []
   }
 }

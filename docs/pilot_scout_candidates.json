@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T15:10:37.119868+00:00",
+  "generated_at": "2026-11-30T15:21:55.336567+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -41,6 +41,10 @@
           "building:levels": "2"
         }
       ],
+      "explicit_house_count": 0,
+      "known_lowrise_count": 1,
+      "adjacent_group": false,
+      "evidence_status": "單棟線索待查",
       "maps_url": "https://www.openstreetmap.org/?mlat=24.9902393&mlon=121.3127758#map=18/24.9902393/121.3127758",
       "building_source": "OpenStreetMap contributors (ODbL)",
       "building_source_url": "https://www.openstreetmap.org/copyright",
@@ -71,6 +75,10 @@
           "building:levels": null
         }
       ],
+      "explicit_house_count": 0,
+      "known_lowrise_count": 0,
+      "adjacent_group": false,
+      "evidence_status": "單棟線索待查",
       "maps_url": "https://www.openstreetmap.org/?mlat=24.9958364&mlon=121.3068348#map=18/24.9958364/121.3068348",
       "building_source": "OpenStreetMap contributors (ODbL)",
       "building_source_url": "https://www.openstreetmap.org/copyright",
@@ -189,34 +197,38 @@
           "coordinates": [
             [
               [
-                121.306984,
-                24.9958587
+                121.3105355,
+                24.997677499999998
               ],
               [
-                121.3070135,
-                24.995812499999996
+                121.3108792,
+                24.9971331
               ],
               [
-                121.30669760000002,
-                24.9956679
+                121.3111206,
+                24.99675059999999
               ],
               [
-                121.30656759999998,
-                24.9958893
+                121.3105051,
+                24.9964216
               ],
               [
-                121.30688340000002,
-                24.996018099999993
+                121.309945,
+                24.9973719
               ],
               [
-                121.306984,
-                24.9958587
+                121.3102423,
+                24.997525799999995
+              ],
+              [
+                121.3105355,
+                24.997677499999998
               ]
             ]
           ]
         },
         "properties": {
-          "id": "road-3a5b42248c34",
+          "id": "road-2108e9a3bf49",
           "status": "road_walk_pending_field_and_plan_review",
           "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
           "source": "https://www.openstreetmap.org/copyright",
@@ -224,14 +236,19 @@
           "building_form_verified": false,
           "municipal_map_core_overlap": 1.0,
           "red_draft_core_overlap": 1.0,
+          "approx_road_block_area_m2": 8359.9,
+          "approx_commercial_core_area_m2": 4974.9,
+          "land_screening_basis": "road_block_and_municipal_commercial_core_not_parcel_area",
           "known_apartment_or_highrise_count": 0,
-          "osm_building_count": 7,
-          "lead_ids": [
-            "scout-osm-421999740"
-          ],
-          "lead_count": 1,
-          "longitude": 121.3067625,
-          "latitude": 24.9958172,
+          "osm_building_count": 0,
+          "lead_ids": [],
+          "lead_count": 0,
+          "adjacent_group_count": 0,
+          "screened_footprint_count": 0,
+          "explicit_house_count": 0,
+          "known_lowrise_count": 0,
+          "longitude": 121.3106017,
+          "latitude": 24.9969362,
           "field_checklist": [
             "沿街確認透天或街屋是否連續",
             "確認實際出入口與臨路",
@@ -240,268 +257,8 @@
           ],
           "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 1,
-          "visit_type": "screened_building_lead",
-          "priority_basis": "商業區內有待查小型建物輪廓"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                121.3111206,
-                24.99675059999999
-              ],
-              [
-                121.31124900000002,
-                24.9965328
-              ],
-              [
-                121.3114277,
-                24.9962296
-              ],
-              [
-                121.31079069999998,
-                24.9959472
-              ],
-              [
-                121.31069459999999,
-                24.9961068
-              ],
-              [
-                121.3105051,
-                24.9964216
-              ],
-              [
-                121.3111206,
-                24.99675059999999
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "id": "road-cfced309e5f9",
-          "status": "road_walk_pending_field_and_plan_review",
-          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
-          "source": "https://www.openstreetmap.org/copyright",
-          "legal_zone_verified": false,
-          "building_form_verified": false,
-          "municipal_map_core_overlap": 1.0,
-          "red_draft_core_overlap": 1.0,
-          "known_apartment_or_highrise_count": 0,
-          "osm_building_count": 0,
-          "lead_ids": [],
-          "lead_count": 0,
-          "longitude": 121.3109653,
-          "latitude": 24.9963289,
-          "field_checklist": [
-            "沿街確認透天或街屋是否連續",
-            "確認實際出入口與臨路",
-            "核對商業區邊界及地號",
-            "記錄是否值得二次調查"
-          ],
-          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
-          "visit_order": 2,
           "visit_type": "data_gap_sample",
-          "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                121.31303900000002,
-                24.9939678
-              ],
-              [
-                121.3131048,
-                24.993692399999997
-              ],
-              [
-                121.3125497,
-                24.993521399999995
-              ],
-              [
-                121.3119236,
-                24.9933061
-              ],
-              [
-                121.31189690000001,
-                24.9933758
-              ],
-              [
-                121.3116761,
-                24.9936832
-              ],
-              [
-                121.3116204,
-                24.9937605
-              ],
-              [
-                121.3113976,
-                24.9940871
-              ],
-              [
-                121.31183829999999,
-                24.994323999999995
-              ],
-              [
-                121.3119533,
-                24.994384700000005
-              ],
-              [
-                121.3122949,
-                24.9945648
-              ],
-              [
-                121.312692,
-                24.9947742
-              ],
-              [
-                121.3128085,
-                24.9948386
-              ],
-              [
-                121.312917,
-                24.994447899999997
-              ],
-              [
-                121.31294930000001,
-                24.994331699999996
-              ],
-              [
-                121.31298950000001,
-                24.994174899999994
-              ],
-              [
-                121.31303900000002,
-                24.9939678
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "id": "road-5118f5de6831",
-          "status": "road_walk_pending_field_and_plan_review",
-          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
-          "source": "https://www.openstreetmap.org/copyright",
-          "legal_zone_verified": false,
-          "building_form_verified": false,
-          "municipal_map_core_overlap": 1.0,
-          "red_draft_core_overlap": 0.979,
-          "known_apartment_or_highrise_count": 0,
-          "osm_building_count": 0,
-          "lead_ids": [],
-          "lead_count": 0,
-          "longitude": 121.3122241,
-          "latitude": 24.9940484,
-          "field_checklist": [
-            "沿街確認透天或街屋是否連續",
-            "確認實際出入口與臨路",
-            "核對商業區邊界及地號",
-            "記錄是否值得二次調查"
-          ],
-          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
-          "visit_order": 3,
-          "visit_type": "data_gap_sample",
-          "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                121.31187049999998,
-                24.9971253
-              ],
-              [
-                121.3114631,
-                24.998052899999994
-              ],
-              [
-                121.31143950000002,
-                24.9981065
-              ],
-              [
-                121.31151199999998,
-                24.998139400000003
-              ],
-              [
-                121.3117445,
-                24.9982449
-              ],
-              [
-                121.3119918,
-                24.998056499999997
-              ],
-              [
-                121.3120736,
-                24.997988699999997
-              ],
-              [
-                121.31215090000002,
-                24.997916699999998
-              ],
-              [
-                121.3122153,
-                24.9978495
-              ],
-              [
-                121.31227570000001,
-                24.997779400000002
-              ],
-              [
-                121.312332,
-                24.9977065
-              ],
-              [
-                121.3124704,
-                24.997343199999996
-              ],
-              [
-                121.31214880000002,
-                24.997241199999998
-              ],
-              [
-                121.31187049999998,
-                24.9971253
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "id": "road-79b1838c8be9",
-          "status": "road_walk_pending_field_and_plan_review",
-          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
-          "source": "https://www.openstreetmap.org/copyright",
-          "legal_zone_verified": false,
-          "building_form_verified": false,
-          "municipal_map_core_overlap": 1.0,
-          "red_draft_core_overlap": 0.967,
-          "known_apartment_or_highrise_count": 0,
-          "osm_building_count": 0,
-          "lead_ids": [],
-          "lead_count": 0,
-          "longitude": 121.311977,
-          "latitude": 24.9976766,
-          "field_checklist": [
-            "沿街確認透天或街屋是否連續",
-            "確認實際出入口與臨路",
-            "核對商業區邊界及地號",
-            "記錄是否值得二次調查"
-          ],
-          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
-          "visit_order": 4,
-          "visit_type": "data_gap_sample",
-          "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
         }
       },
       {
@@ -574,10 +331,17 @@
           "building_form_verified": false,
           "municipal_map_core_overlap": 1.0,
           "red_draft_core_overlap": 1.0,
+          "approx_road_block_area_m2": 7600.2,
+          "approx_commercial_core_area_m2": 3795.3,
+          "land_screening_basis": "road_block_and_municipal_commercial_core_not_parcel_area",
           "known_apartment_or_highrise_count": 0,
           "osm_building_count": 0,
           "lead_ids": [],
           "lead_count": 0,
+          "adjacent_group_count": 0,
+          "screened_footprint_count": 0,
+          "explicit_house_count": 0,
+          "known_lowrise_count": 0,
           "longitude": 121.3092585,
           "latitude": 24.9936668,
           "field_checklist": [
@@ -587,9 +351,226 @@
             "記錄是否值得二次調查"
           ],
           "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
+          "visit_order": 2,
+          "visit_type": "data_gap_sample",
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                121.31337059999998,
+                24.9922974
+              ],
+              [
+                121.3135029,
+                24.9917689
+              ],
+              [
+                121.3127037,
+                24.991495100000005
+              ],
+              [
+                121.3126701,
+                24.9914836
+              ],
+              [
+                121.31245220000001,
+                24.991988899999996
+              ],
+              [
+                121.31248910000001,
+                24.992001299999995
+              ],
+              [
+                121.31337059999998,
+                24.9922974
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "road-219e459cf1d1",
+          "status": "road_walk_pending_field_and_plan_review",
+          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
+          "source": "https://www.openstreetmap.org/copyright",
+          "legal_zone_verified": false,
+          "building_form_verified": false,
+          "municipal_map_core_overlap": 1.0,
+          "red_draft_core_overlap": 1.0,
+          "approx_road_block_area_m2": 5642.0,
+          "approx_commercial_core_area_m2": 2955.8,
+          "land_screening_basis": "road_block_and_municipal_commercial_core_not_parcel_area",
+          "known_apartment_or_highrise_count": 0,
+          "osm_building_count": 1,
+          "lead_ids": [],
+          "lead_count": 0,
+          "adjacent_group_count": 0,
+          "screened_footprint_count": 0,
+          "explicit_house_count": 0,
+          "known_lowrise_count": 0,
+          "longitude": 121.3129892,
+          "latitude": 24.9918809,
+          "field_checklist": [
+            "沿街確認透天或街屋是否連續",
+            "確認實際出入口與臨路",
+            "核對商業區邊界及地號",
+            "記錄是否值得二次調查"
+          ],
+          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
+          "visit_order": 3,
+          "visit_type": "data_gap_sample",
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                121.30300740000001,
+                24.995968
+              ],
+              [
+                121.30303929999998,
+                24.9957011
+              ],
+              [
+                121.30306739999999,
+                24.9955101
+              ],
+              [
+                121.3030954,
+                24.995319899999995
+              ],
+              [
+                121.3024381,
+                24.995260499999997
+              ],
+              [
+                121.3023529,
+                24.9959239
+              ],
+              [
+                121.3026114,
+                24.9959413
+              ],
+              [
+                121.30300740000001,
+                24.995968
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "road-0862dc804fcd",
+          "status": "road_walk_pending_field_and_plan_review",
+          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
+          "source": "https://www.openstreetmap.org/copyright",
+          "legal_zone_verified": false,
+          "building_form_verified": false,
+          "municipal_map_core_overlap": 1.0,
+          "red_draft_core_overlap": 1.0,
+          "approx_road_block_area_m2": 4843.3,
+          "approx_commercial_core_area_m2": 2452.3,
+          "land_screening_basis": "road_block_and_municipal_commercial_core_not_parcel_area",
+          "known_apartment_or_highrise_count": 0,
+          "osm_building_count": 0,
+          "lead_ids": [],
+          "lead_count": 0,
+          "adjacent_group_count": 0,
+          "screened_footprint_count": 0,
+          "explicit_house_count": 0,
+          "known_lowrise_count": 0,
+          "longitude": 121.3027251,
+          "latitude": 24.9955941,
+          "field_checklist": [
+            "沿街確認透天或街屋是否連續",
+            "確認實際出入口與臨路",
+            "核對商業區邊界及地號",
+            "記錄是否值得二次調查"
+          ],
+          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
+          "visit_order": 4,
+          "visit_type": "data_gap_sample",
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                121.31584420000002,
+                24.992286599999996
+              ],
+              [
+                121.315738,
+                24.992566
+              ],
+              [
+                121.3160724,
+                24.9926811
+              ],
+              [
+                121.316257,
+                24.992736500000003
+              ],
+              [
+                121.31636500000002,
+                24.992450099999996
+              ],
+              [
+                121.31612260000001,
+                24.992374
+              ],
+              [
+                121.31584420000002,
+                24.992286599999996
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "road-d060f645b267",
+          "status": "road_walk_pending_field_and_plan_review",
+          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
+          "source": "https://www.openstreetmap.org/copyright",
+          "legal_zone_verified": false,
+          "building_form_verified": false,
+          "municipal_map_core_overlap": 1.0,
+          "red_draft_core_overlap": 1.0,
+          "approx_road_block_area_m2": 1859.7,
+          "approx_commercial_core_area_m2": 481.6,
+          "land_screening_basis": "road_block_and_municipal_commercial_core_not_parcel_area",
+          "known_apartment_or_highrise_count": 0,
+          "osm_building_count": 0,
+          "lead_ids": [],
+          "lead_count": 0,
+          "adjacent_group_count": 0,
+          "screened_footprint_count": 0,
+          "explicit_house_count": 0,
+          "known_lowrise_count": 0,
+          "longitude": 121.3160511,
+          "latitude": 24.9925093,
+          "field_checklist": [
+            "沿街確認透天或街屋是否連續",
+            "確認實際出入口與臨路",
+            "核對商業區邊界及地號",
+            "記錄是否值得二次調查"
+          ],
+          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 5,
           "visit_type": "data_gap_sample",
-          "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
         }
       }
     ],
@@ -600,6 +581,7 @@
       "road_face_count": 1057,
       "commercial_red_core_faces": 47,
       "evidence_faces": 1,
+      "land_candidate_faces": 28,
       "excluded_highrise_faces": 19,
       "selected_stops": 5,
       "sampling_rule": "10 m road-edge inset; >=98% municipal-map commercial and >=95% registered red draft; no official geometry published"
@@ -611,28 +593,28 @@
     "legal_verification": false,
     "checks": [
       {
-        "block_id": "road-3a5b42248c34",
-        "point_lookup_sha256": "3b165de15ad8eb9b6858ddbca333ca650a05eb82628dad08942fde6e3662dcdb",
-        "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
-      },
-      {
-        "block_id": "road-cfced309e5f9",
-        "point_lookup_sha256": "06381cb7da19ec820e9e0d14723b0ca5f994c0002e64db57720938c5aee47f45",
-        "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
-      },
-      {
-        "block_id": "road-5118f5de6831",
-        "point_lookup_sha256": "b8f60e21bab4fe62147979695c2acdddcfed9f6bfe06c077346a4e063ceef95a",
-        "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
-      },
-      {
-        "block_id": "road-79b1838c8be9",
-        "point_lookup_sha256": "e51567002103cea7ce074d456d26cbb581c3d106f2ac67fe3fd8d977bb3d03db",
+        "block_id": "road-2108e9a3bf49",
+        "point_lookup_sha256": "0c993cab74315e2a9a29800b254c63423d329a35cc3d819b02c0b8f366368b81",
         "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
       },
       {
         "block_id": "road-92c230bd3d46",
         "point_lookup_sha256": "42bd22a987f90a8e0c5cbfe7f34e44e0190ee8627438814b4c0e474ffdc3ecda",
+        "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
+      },
+      {
+        "block_id": "road-219e459cf1d1",
+        "point_lookup_sha256": "699393d8a0791f2bcf3d101719390f9807e0ac8f299835c6adc4e1e610cb54a7",
+        "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
+      },
+      {
+        "block_id": "road-0862dc804fcd",
+        "point_lookup_sha256": "0d2776948313b2892ab0818befbf36cc6b9aa3faf72307814412edf7df5c6384",
+        "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
+      },
+      {
+        "block_id": "road-d060f645b267",
+        "point_lookup_sha256": "ae5f5384b97eaad827984fb1596e080a7f8e958be0f021f274d911d857f39e3b",
         "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
       }
     ]
@@ -668,11 +650,16 @@
     "legal_verification": "pending_effective_plan_and_reuse_review"
   },
   "osm_query": {
-    "endpoint": "https://overpass-api.de/api/interpreter",
+    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
     "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "f4972d06c844156cfbac46e2440f05a106bb51766a745d918165e839d31b1c2e",
-    "osm_timestamp": "2026-11-30T15:09:06Z",
+    "response_sha256": "e457dfdc6fa4eceb7be8f0721d26e788257bdb87fd04449fdaaa84a374539ec0",
+    "osm_timestamp": "2026-11-29T21:21:19Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": []
+    "prior_endpoint_errors": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "error": "HTTP Error 502: Bad Gateway"
+      }
+    ]
   }
 }

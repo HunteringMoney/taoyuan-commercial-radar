@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T07:32:27.183627+00:00",
+  "generated_at": "2026-11-30T07:35:24.461063+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -646,7 +646,7 @@
     "prior_endpoint_errors": [
       {
         "endpoint": "https://overpass-api.de/api/interpreter",
-        "error": "<urlopen error [Errno 101] Network is unreachable>"
+        "error": "HTTP Error 502: Bad Gateway"
       }
     ]
   },
@@ -676,7 +676,7 @@
     "prior_endpoint_errors": [
       {
         "endpoint": "https://overpass-api.de/api/interpreter",
-        "error": "<urlopen error [Errno 101] Network is unreachable>"
+        "error": "HTTP Error 502: Bad Gateway"
       }
     ]
   }

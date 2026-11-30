@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:07:32.705233+00:00",
+  "generated_at": "2026-11-30T04:29:55.562155+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -12,7 +12,7 @@
   "screening_profile": "townhouse_first",
   "building_form_rule": "OSM detached,house,retail,semidetached_house,terrace,yes; 25-250 m2 roof footprint; no known >4 levels or >18 m height; shape unverified",
   "osm_source": "https://www.openstreetmap.org/copyright",
-  "osm_ways_in_export": 1566,
+  "osm_ways_in_export": 1567,
   "commercial_polygons_selected": 99,
   "red_scope_rule": "at least 95% footprint overlap; 100% inside municipal commercial polygon",
   "buildings_wholly_inside_commercial_and_radius": 2,
@@ -663,17 +663,12 @@
     ]
   },
   "osm_roads_query": {
-    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+    "endpoint": "https://overpass-api.de/api/interpreter",
     "query": "[out:json][timeout:45];way[\"highway\"~\"^(residential|living_street|service|unclassified|tertiary|secondary|primary|pedestrian)$\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "768ca7f8bdb06323a16d93f6538b527b524fd1369e01a5141767b01e88a8d845",
-    "osm_timestamp": "2026-11-27T21:21:21Z",
+    "response_sha256": "2f11ccdc0e198ee7b3c965c9ca38ae68e9bae90065c6fe905111ba8fb5672625",
+    "osm_timestamp": "2026-11-30T04:28:57Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": [
-      {
-        "endpoint": "https://overpass-api.de/api/interpreter",
-        "error": "HTTP Error 502: Bad Gateway"
-      }
-    ]
+    "prior_endpoint_errors": []
   },
   "official_query": {
     "map_url": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
@@ -693,16 +688,11 @@
     "legal_verification": "pending_effective_plan_and_reuse_review"
   },
   "osm_query": {
-    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+    "endpoint": "https://overpass-api.de/api/interpreter",
     "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "485f2c0407844e2cc1a87de89b74c0f16880b4c78c8af8e5b18659c17cc7aeb0",
-    "osm_timestamp": "2026-11-27T21:21:21Z",
+    "response_sha256": "f615730367dc0ae7cdace864862cd582f54f4f7474553ecb4ab2cb12d003c43b",
+    "osm_timestamp": "2026-11-30T04:27:55Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": [
-      {
-        "endpoint": "https://overpass-api.de/api/interpreter",
-        "error": "HTTP Error 502: Bad Gateway"
-      }
-    ]
+    "prior_endpoint_errors": []
   }
 }

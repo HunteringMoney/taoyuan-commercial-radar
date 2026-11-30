@@ -113,9 +113,11 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
                                 "核對商業區邊界及地號", "記錄是否值得二次調查"],
             "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證"}}
         eligible.append((feature, core_point))
-    evidence = [item for item in eligible if item[0]["properties"]["lead_count"]]
-    evidence.sort(key=lambda item: (item[0]["properties"]["known_apartment_or_highrise_count"] > 0,
-                                    -item[0]["properties"]["lead_count"],
+    excluded_highrise_faces = sum(item[0]["properties"]["known_apartment_or_highrise_count"] > 0
+                                 for item in eligible)
+    evidence = [item for item in eligible if item[0]["properties"]["lead_count"]
+                and item[0]["properties"]["known_apartment_or_highrise_count"] == 0]
+    evidence.sort(key=lambda item: (-item[0]["properties"]["lead_count"],
                                     item[1].distance(anchor_m)))
     selected = evidence[:max_stops]
     # Sample data-poor commercial cores separately. No OSM building does not
@@ -140,5 +142,7 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
             "license_url": "https://www.openstreetmap.org/copyright",
             "diagnostic": {"road_way_count": len(lines), "road_face_count": len(faces),
                            "commercial_red_core_faces": len(eligible),
-                           "evidence_faces": len(evidence), "selected_stops": len(selected),
+                           "evidence_faces": len(evidence),
+                           "excluded_highrise_faces": excluded_highrise_faces,
+                           "selected_stops": len(selected),
                            "sampling_rule": "10 m road-edge inset; >=98% municipal-map commercial and >=95% registered red draft; no official geometry published"}}

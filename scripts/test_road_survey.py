@@ -49,6 +49,21 @@ class RoadSurveyTests(unittest.TestCase):
             build_road_survey(self.zoning, self.red, {"elements": []},
                               self.roads, self.leads, self.anchor)
 
+    def test_apartment_in_same_road_face_excludes_lead(self):
+        center = metric(self.anchor)
+        corners = [(center.x+40, center.y+40), (center.x+60, center.y+40),
+                   (center.x+60, center.y+60), (center.x+40, center.y+60),
+                   (center.x+40, center.y+40)]
+        apartment = {"type": "way", "tags": {"building": "apartments"},
+                     "geometry": [{"lon": lon, "lat": lat}
+                                  for lon, lat in (TO_LONLAT.transform(*p) for p in corners)]}
+        plan = build_road_survey(self.zoning, self.red, {"elements": [apartment]},
+                                 self.roads, self.leads, self.anchor)
+        self.assertEqual(plan["diagnostic"]["excluded_highrise_faces"], 1)
+        self.assertFalse(any(f["properties"]["lead_count"] for f in plan["features"]))
+        self.assertTrue(all(f["properties"]["known_apartment_or_highrise_count"] == 0
+                            for f in plan["features"]))
+
     def test_sparse_roads_fail_closed(self):
         with self.assertRaisesRegex(ValueError, "too sparse"):
             build_road_survey(self.zoning, self.red, {"elements": []},

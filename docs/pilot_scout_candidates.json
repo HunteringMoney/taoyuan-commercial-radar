@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T06:26:40.084066+00:00",
+  "generated_at": "2026-11-30T07:32:27.183627+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -251,120 +251,6 @@
           "coordinates": [
             [
               [
-                121.3130364,
-                24.990519299999995
-              ],
-              [
-                121.3130613,
-                24.990445000000005
-              ],
-              [
-                121.3130791,
-                24.990391899999995
-              ],
-              [
-                121.3132461,
-                24.9899178
-              ],
-              [
-                121.31326169999998,
-                24.989869399999996
-              ],
-              [
-                121.31292979999999,
-                24.9897568
-              ],
-              [
-                121.31287210000002,
-                24.989738200000005
-              ],
-              [
-                121.3127619,
-                24.9896988
-              ],
-              [
-                121.3122798,
-                24.989526699999995
-              ],
-              [
-                121.3120293,
-                24.9894451
-              ],
-              [
-                121.31193679999998,
-                24.989731899999995
-              ],
-              [
-                121.3118228,
-                24.990019799999995
-              ],
-              [
-                121.3117943,
-                24.9900918
-              ],
-              [
-                121.31188009999998,
-                24.99012159999999
-              ],
-              [
-                121.3123857,
-                24.990297
-              ],
-              [
-                121.3125437,
-                24.9903501
-              ],
-              [
-                121.3129099,
-                24.9904762
-              ],
-              [
-                121.3129692,
-                24.990496599999993
-              ],
-              [
-                121.3130364,
-                24.990519299999995
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "id": "road-96af6f17f41d",
-          "status": "road_walk_pending_field_and_plan_review",
-          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
-          "source": "https://www.openstreetmap.org/copyright",
-          "legal_zone_verified": false,
-          "building_form_verified": false,
-          "municipal_map_core_overlap": 0.985,
-          "red_draft_core_overlap": 0.963,
-          "known_apartment_or_highrise_count": 1,
-          "osm_building_count": 4,
-          "lead_ids": [
-            "scout-osm-615424021"
-          ],
-          "lead_count": 1,
-          "longitude": 121.3125391,
-          "latitude": 24.9899406,
-          "field_checklist": [
-            "沿街確認透天或街屋是否連續",
-            "確認實際出入口與臨路",
-            "核對商業區邊界及地號",
-            "記錄是否值得二次調查"
-          ],
-          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
-          "visit_order": 2,
-          "visit_type": "screened_building_lead",
-          "priority_basis": "商業區內有待查小型建物輪廓"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
                 121.3111206,
                 24.99675059999999
               ],
@@ -417,7 +303,7 @@
             "記錄是否值得二次調查"
           ],
           "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
-          "visit_order": 3,
+          "visit_order": 2,
           "visit_type": "data_gap_sample",
           "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
         }
@@ -521,7 +407,7 @@
             "記錄是否值得二次調查"
           ],
           "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
-          "visit_order": 4,
+          "visit_order": 3,
           "visit_type": "data_gap_sample",
           "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
         }
@@ -613,6 +499,94 @@
             "記錄是否值得二次調查"
           ],
           "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
+          "visit_order": 4,
+          "visit_type": "data_gap_sample",
+          "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                121.31002140000001,
+                24.9938846
+              ],
+              [
+                121.3099863,
+                24.993864299999995
+              ],
+              [
+                121.30869440000001,
+                24.993116400000005
+              ],
+              [
+                121.3086474,
+                24.993182599999997
+              ],
+              [
+                121.3084929,
+                24.993399999999994
+              ],
+              [
+                121.3088908,
+                24.993664
+              ],
+              [
+                121.30910240000001,
+                24.993813299999996
+              ],
+              [
+                121.3092175,
+                24.993959599999997
+              ],
+              [
+                121.30943839999999,
+                24.994196099999993
+              ],
+              [
+                121.30962500000001,
+                24.994371399999995
+              ],
+              [
+                121.30973810000002,
+                24.9942383
+              ],
+              [
+                121.30997030000002,
+                24.993948399999997
+              ],
+              [
+                121.31002140000001,
+                24.9938846
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "road-92c230bd3d46",
+          "status": "road_walk_pending_field_and_plan_review",
+          "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
+          "source": "https://www.openstreetmap.org/copyright",
+          "legal_zone_verified": false,
+          "building_form_verified": false,
+          "municipal_map_core_overlap": 1.0,
+          "red_draft_core_overlap": 1.0,
+          "known_apartment_or_highrise_count": 0,
+          "osm_building_count": 0,
+          "lead_ids": [],
+          "lead_count": 0,
+          "longitude": 121.3092585,
+          "latitude": 24.9936668,
+          "field_checklist": [
+            "沿街確認透天或街屋是否連續",
+            "確認實際出入口與臨路",
+            "核對商業區邊界及地號",
+            "記錄是否值得二次調查"
+          ],
+          "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 5,
           "visit_type": "data_gap_sample",
           "priority_basis": "商業區道路街廓；建物資料不足，抽查補漏"
@@ -625,7 +599,8 @@
       "road_way_count": 2051,
       "road_face_count": 1057,
       "commercial_red_core_faces": 47,
-      "evidence_faces": 2,
+      "evidence_faces": 1,
+      "excluded_highrise_faces": 19,
       "selected_stops": 5,
       "sampling_rule": "10 m road-edge inset; >=98% municipal-map commercial and >=95% registered red draft; no official geometry published"
     }
@@ -638,11 +613,6 @@
       {
         "block_id": "road-3a5b42248c34",
         "point_lookup_sha256": "3b165de15ad8eb9b6858ddbca333ca650a05eb82628dad08942fde6e3662dcdb",
-        "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
-      },
-      {
-        "block_id": "road-96af6f17f41d",
-        "point_lookup_sha256": "447b961e34f597af32e1db55c1d27ba54439fcd18b3eaa00aa18b07c88e52858",
         "zoning_lookup_sha256": "92b72427cd4b2500a1702c0ae9fe8eebdfd0119f75b8627dcc181904f715130f"
       },
       {
@@ -659,16 +629,26 @@
         "block_id": "road-79b1838c8be9",
         "point_lookup_sha256": "e51567002103cea7ce074d456d26cbb581c3d106f2ac67fe3fd8d977bb3d03db",
         "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
+      },
+      {
+        "block_id": "road-92c230bd3d46",
+        "point_lookup_sha256": "42bd22a987f90a8e0c5cbfe7f34e44e0190ee8627438814b4c0e474ffdc3ecda",
+        "zoning_lookup_sha256": "6f07d686dda61c4d77f881e035824ecbb8d0b659525b629144a08ff8af0dda19"
       }
     ]
   },
   "osm_roads_query": {
-    "endpoint": "https://overpass-api.de/api/interpreter",
+    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
     "query": "[out:json][timeout:45];way[\"highway\"~\"^(residential|living_street|service|unclassified|tertiary|secondary|primary|pedestrian)$\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "753a3f2589bb6e94070e431577e4d7b6a6ff822065bed54c0500ab7dda9809ee",
-    "osm_timestamp": "2026-11-30T06:26:06Z",
+    "response_sha256": "be74275e202e2d316375a29b06573aa8050a0ed663677edfbc76a7b0de112586",
+    "osm_timestamp": "2026-11-29T21:21:19Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": []
+    "prior_endpoint_errors": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "error": "<urlopen error [Errno 101] Network is unreachable>"
+      }
+    ]
   },
   "official_query": {
     "map_url": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
@@ -688,11 +668,16 @@
     "legal_verification": "pending_effective_plan_and_reuse_review"
   },
   "osm_query": {
-    "endpoint": "https://overpass-api.de/api/interpreter",
+    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
     "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "9f46ac55a531178e9dbb397260f730fd17b4f5bb40cdf5d02173553c30b00757",
-    "osm_timestamp": "2026-11-30T06:25:05Z",
+    "response_sha256": "e457dfdc6fa4eceb7be8f0721d26e788257bdb87fd04449fdaaa84a374539ec0",
+    "osm_timestamp": "2026-11-29T21:21:19Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": []
+    "prior_endpoint_errors": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "error": "<urlopen error [Errno 101] Network is unreachable>"
+      }
+    ]
   }
 }

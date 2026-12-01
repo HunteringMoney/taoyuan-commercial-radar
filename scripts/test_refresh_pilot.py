@@ -5,7 +5,9 @@ from pathlib import Path
 
 from shapely.geometry import box
 
-from refresh_pilot import crosscheck_building_points, load_focus
+from refresh_pilot import crosscheck_building_points, load_focus, survey_cadastral_precheck, TO_LOCAL
+from shapely.geometry import mapping
+from shapely.ops import transform
 
 
 class PublicMapCrosscheckTests(unittest.TestCase):
@@ -48,6 +50,27 @@ class PublicMapCrosscheckTests(unittest.TestCase):
         result = crosscheck_building_points({"targets": []}, self.osm, object(), "test", query)
         self.assertEqual(result["checked_building_count"], 0)
         self.assertEqual(result["status"], "no_selected_buildings")
+
+    def test_cadastral_precheck_counts_only_wholly_commercial_contained_parcels(self):
+        core = box(121.312, 24.996, 121.313, 24.997)
+        parcel = box(121.3122, 24.9962, 121.3123, 24.9963)
+        plan = {"features": [{"geometry": mapping(core), "properties": {}}]}
+        def query(_opener, _token, key, **fields):
+            if key == "getlandlistbygeometry":
+                return [{"DistName": "桃園區", "SecNo": "0004", "LandNo": "1-2"},
+                        {"DistName": "桃園區", "SecNo": "0004", "LandNo": "1-3"}], "hash"
+            if key == "GetUsezoneBySectLand":
+                return [{"zone_name": "商業區" if fields["land"] == "00010002" else "住宅區"}], "hash"
+            return [{"section": "0004", "parno": "0001-0002",
+                     "wktcadas": transform(TO_LOCAL.transform, parcel).wkt}], "hash"
+        survey_cadastral_precheck(plan, object(), "test", query)
+        result = plan["features"][0]["properties"]["cadastral_precheck"]
+        self.assertEqual(result["parcel_intersection_count"], 2)
+        self.assertEqual(result["checked_parcel_count"], 2)
+        self.assertEqual(result["contained_commercial_count"], 1)
+        self.assertGreater(result["approx_contained_commercial_area_m2"], 0)
+        self.assertFalse(result["legal_verification"])
+        self.assertNotIn("00010002", str(result))
 
     def test_townhouse_config_rejects_apartment_profile(self):
         focus = {"profile": "townhouse_first", "building_form_verified": False,

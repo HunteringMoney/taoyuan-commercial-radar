@@ -73,6 +73,7 @@ function showRoadSurvey(plan){
     return '<article><strong>第 '+esc(p.visit_order)+' 站｜'+esc(stopReviewLabel(p))+'</strong>'+
       '<p class="muted">定位：'+lat.toFixed(7)+', '+lon.toFixed(7)+' · OSM 建物輪廓 '+esc(p.osm_building_count)+' 個 · 小型建物線索 '+esc(p.lead_count)+' 處 · 公寓／高樓標記 '+esc(p.known_apartment_or_highrise_count)+' 處</p>'+
       '<p>土地初篩：街廓核心商業區覆蓋 '+esc(Math.round(Number(p.municipal_map_core_overlap)*100))+'%；商業區核心約 '+esc(p.approx_commercial_core_area_m2??"待刷新")+' m²（非地籍面積）。</p>'+
+      (p.cadastral_precheck?.status==="complete_map_precheck"||p.cadastral_precheck?.status==="partial_map_precheck"?'<p class="warning">地籍預查：圖台回傳 '+esc(p.cadastral_precheck.parcel_intersection_count)+' 筆相交地籍；已查 '+esc(p.cadastral_precheck.checked_parcel_count)+' 筆，完整位於範圍且圖台全商業區 '+esc(p.cadastral_precheck.contained_commercial_count)+' 筆。相鄰關係 '+esc(p.cadastral_precheck.adjacent_pairs)+' 組；'+(p.cadastral_precheck.status==="partial_map_precheck"?"部分抽查，其餘待查。":"清單已逐筆初查。")+'非正式基地或法定分區認證。</p>':'<p class="muted">地籍套疊：尚未取得可核對結果，整合性待查。</p>')+
       '<p class="muted">此範圍是 OSM 道路內縮且整片通過商業區與紅區篩選的草圖，法定分區、地籍及透天型態均待查。</p>'+
       '<p class="muted">現場看：'+esc((p.field_checklist||[]).join('；'))+'</p>'+
       '<button class="alt" data-focus="'+esc(p.id)+'">放大這站街廓</button> <a target="_blank" rel="noopener" href="'+url+'">開啟定位地圖 ↗</a> · <a target="_blank" rel="noopener" href="'+foundiUrl+'">Foundi 商業區＋獨棟預查 ↗</a> · <a target="_blank" rel="noopener" href="https://urplanning.tycg.gov.tw/gisMap/Map.aspx">官方分區圖 ↗</a> <button class="alt" data-plan="'+esc(p.id)+'">加入我的勘查</button></article>';

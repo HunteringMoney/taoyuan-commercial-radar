@@ -174,6 +174,59 @@ def crosscheck_survey_points(plan, opener=None, token=None, query=official_query
             "legal_verification": False, "checks": checks}
 
 
+def survey_cadastral_precheck(plan, opener=None, token=None, query=official_query, limit=6):
+    """Bounded per-block cadastral intersection and parcel validation; no raw parcel data published."""
+    from shapely.ops import unary_union
+    if opener is None or token is None:
+        opener, token = official_session()
+    for block in plan["features"]:
+        props = block["properties"]
+        core = transform(TO_LOCAL.transform, shape(block["geometry"]))
+        result = {"status": "pending", "parcel_intersection_count": None,
+                  "checked_parcel_count": 0, "wholly_commercial_count": 0,
+                  "contained_commercial_count": 0, "approx_contained_commercial_area_m2": None,
+                  "adjacent_pairs": None, "legal_verification": False,
+                  "source": MAP_BASE + "Map.aspx"}
+        props["cadastral_precheck"] = result
+        try:
+            rows, digest = query(opener, token, "getlandlistbygeometry", wkt=core.wkt)
+            if not isinstance(rows, list) or not rows:
+                raise ValueError("No cadastral intersection list")
+            ids = set()
+            for row in rows:
+                section = str(row.get("SecNo", "")).strip()
+                raw = str(row.get("LandNo", "")).strip()
+                if row.get("DistName") != "桃園區" or not re.fullmatch(r"\\d{4}", section):
+                    raise ValueError("Unexpected cadastral section or district")
+                parts = raw.split("-")
+                if len(parts) != 2 or not all(re.fullmatch(r"\\d{1,4}", part) for part in parts):
+                    raise ValueError("Unexpected cadastral land number")
+                ids.add((section, "".join(part.zfill(4) for part in parts)))
+            result["parcel_intersection_count"] = len(ids)
+            result["intersection_response_sha256"] = digest
+            contained = []
+            for section, land in sorted(ids)[:limit]:
+                zones, _ = query(opener, token, "GetUsezoneBySectLand", sect=section, land=land)
+                result["checked_parcel_count"] += 1
+                if not zones or any(row.get("zone_name") != "商業區" for row in zones):
+                    continue
+                result["wholly_commercial_count"] += 1
+                parcels, _ = query(opener, token, "GetRegionBySectLand", sect=section, land=land)
+                if len(parcels) != 1 or str(parcels[0].get("section")) != section or str(parcels[0].get("parno", "")).replace("-", "") != land:
+                    raise ValueError("Cadastral geometry identifier mismatch")
+                geom = transform(TO_LOCAL.transform, lonlat(parcels[0]["wktcadas"]))
+                if core.covers(geom):
+                    contained.append(geom)
+            result["contained_commercial_count"] = len(contained)
+            result["approx_contained_commercial_area_m2"] = round(unary_union(contained).area, 1) if contained else 0
+            result["adjacent_pairs"] = sum(a.boundary.intersection(b.boundary).length > 0.5
+                                           for i, a in enumerate(contained) for b in contained[i+1:])
+            result["status"] = "complete_map_precheck" if len(ids) <= limit else "partial_map_precheck"
+        except (ValueError, OSError, KeyError, TypeError):
+            result["status"] = "pending_source_or_schema"
+    return plan
+
+
 def crosscheck_building_points(candidates, osm, opener=None, token=None, query=official_query):
     """Require each selected building's interior point to return commercial zoning.
 
@@ -259,6 +312,7 @@ def refresh(red_scope, output, report_path, scope_config="config/pilot_scope.jso
         candidates["road_survey"] = build_road_survey(zones, red, osm, roads,
                                                        candidates["targets"], anchor)
         candidates["road_survey_point_crosscheck"] = crosscheck_survey_points(candidates["road_survey"])
+        survey_cadastral_precheck(candidates["road_survey"])
         candidates["osm_roads_query"] = roads_meta
         # The scout engine's standalone default points at the direct ArcGIS
         # layer. This refresh used the public city map's same-host queries.

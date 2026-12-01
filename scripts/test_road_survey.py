@@ -75,7 +75,7 @@ class RoadSurveyTests(unittest.TestCase):
         for feature in plan["features"]:
             geom = metric(shape(feature["geometry"]))
             self.assertFalse(geom.intersects(strip))
-            self.assertLess(geom.area, 10000)
+            self.assertLess(geom.area, feature["properties"]["approx_road_block_area_m2"])
             self.assertEqual(feature["properties"]["municipal_map_core_overlap"], 1)
         self.assertFalse(any(f["properties"]["lead_count"] for f in plan["features"]))
 

@@ -19,7 +19,12 @@
         "section_code": "0008",
         "point_landno8": "00030171",
         "point_parcel_label": "3-171",
-        "footprint_intersecting_landno8": ["00030114", "00030150", "00030171", "00030151"],
+        "footprint_intersecting_landno8": [
+          "00030114",
+          "00030150",
+          "00030171",
+          "00030151"
+        ],
         "parcel_to_building_match_verified": false,
         "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1"
       },
@@ -31,6 +36,251 @@
       },
       "formal_development_case": false,
       "next_check": "以最新公告計畫書圖或分區證明確認分區；核對正式地籍與建物位置；現場確認是否透天或街屋。"
+    }
+  ],
+  "road_cadastral_observations": [
+    {
+      "block_id": "road-2108e9a3bf49",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.31049875433327,
+              24.997554670216147
+            ],
+            [
+              121.3107933295196,
+              24.99708808112174
+            ],
+            [
+              121.31098575213491,
+              24.996783186691694
+            ],
+            [
+              121.31054370128459,
+              24.99654689952463
+            ],
+            [
+              121.31007805412303,
+              24.997336945961436
+            ],
+            [
+              121.31029121912009,
+              24.99744729260613
+            ],
+            [
+              121.31049875433327,
+              24.997554670216147
+            ]
+          ]
+        ]
+      },
+      "checked_at": "2026-12-01",
+      "intersecting_cadastral_geometry_count": 62,
+      "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1",
+      "query_method": "polygon intersection count only",
+      "parcel_verified": false
+    },
+    {
+      "block_id": "road-92c230bd3d46",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.30872419980464,
+              24.993240609358672
+            ],
+            [
+              121.30862703928301,
+              24.993377326076086
+            ],
+            [
+              121.30894910388727,
+              24.993591010325677
+            ],
+            [
+              121.30895144333857,
+              24.993592611202182
+            ],
+            [
+              121.30916304328761,
+              24.99374191111784
+            ],
+            [
+              121.30917031897577,
+              24.993747577487333
+            ],
+            [
+              121.30917696075345,
+              24.993753857267805
+            ],
+            [
+              121.30918290663058,
+              24.993760691847935
+            ],
+            [
+              121.30929560487986,
+              24.993903938946247
+            ],
+            [
+              121.30951174526122,
+              24.99413534305376
+            ],
+            [
+              121.30961659314383,
+              24.994233841662094
+            ],
+            [
+              121.30965891634415,
+              24.99418403424783
+            ],
+            [
+              121.30987906647735,
+              24.993909178677622
+            ],
+            [
+              121.30872419980464,
+              24.993240609358672
+            ]
+          ]
+        ]
+      },
+      "checked_at": "2026-12-01",
+      "intersecting_cadastral_geometry_count": 73,
+      "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1",
+      "query_method": "polygon intersection count only",
+      "parcel_verified": false
+    },
+    {
+      "block_id": "road-219e459cf1d1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.3125814110889,
+              24.99193608829811
+            ],
+            [
+              121.31329909291357,
+              24.992177161134617
+            ],
+            [
+              121.31338708171873,
+              24.991825672495406
+            ],
+            [
+              121.31272660190865,
+              24.991599396924226
+            ],
+            [
+              121.3125814110889,
+              24.99193608829811
+            ]
+          ]
+        ]
+      },
+      "checked_at": "2026-12-01",
+      "intersecting_cadastral_geometry_count": 1,
+      "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1",
+      "query_method": "polygon intersection count only",
+      "parcel_verified": false
+    },
+    {
+      "block_id": "road-0862dc804fcd",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.30291927999309,
+              24.995871529098892
+            ],
+            [
+              121.30294081834897,
+              24.995691323684476
+            ],
+            [
+              121.30294111446611,
+              24.99568910225757
+            ],
+            [
+              121.30296921461559,
+              24.995498102274407
+            ],
+            [
+              121.30298358002926,
+              24.995400520667918
+            ],
+            [
+              121.30252517771842,
+              24.995359094986483
+            ],
+            [
+              121.30246331263771,
+              24.99584080333169
+            ],
+            [
+              121.30261869677804,
+              24.995851262404248
+            ],
+            [
+              121.30291927999309,
+              24.995871529098892
+            ]
+          ]
+        ]
+      },
+      "checked_at": "2026-12-01",
+      "intersecting_cadastral_geometry_count": 37,
+      "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1",
+      "query_method": "polygon intersection count only",
+      "parcel_verified": false
+    },
+    {
+      "block_id": "road-d060f645b267",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.31590543464941,
+              24.992401312781475
+            ],
+            [
+              121.31586314643029,
+              24.99251256844818
+            ],
+            [
+              121.31610540667486,
+              24.99259595397856
+            ],
+            [
+              121.31619510006142,
+              24.992622871744576
+            ],
+            [
+              121.31623914282345,
+              24.992506077100867
+            ],
+            [
+              121.31609033706636,
+              24.99245936038162
+            ],
+            [
+              121.31590543464941,
+              24.992401312781475
+            ]
+          ]
+        ]
+      },
+      "checked_at": "2026-12-01",
+      "intersecting_cadastral_geometry_count": 13,
+      "source_url": "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1",
+      "query_method": "polygon intersection count only",
+      "parcel_verified": false
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-30T15:21:47.647972+00:00",
-  "status": "provisional_candidates_updated",
-  "candidate_count": 2,
-  "visit_stop_count": 5,
+  "checked_at": null,
+  "status": "failed_closed",
+  "candidate_count": null,
+  "visit_stop_count": null,
   "official_verified_targets": 0,
-  "error": null,
+  "error": "pilot refresh did not produce a report",
   "last_candidate_generated_at": "2026-11-30T15:21:55.336567+00:00"
 }

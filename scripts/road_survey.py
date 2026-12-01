@@ -30,6 +30,9 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
     anchor_m = metric(anchor)
     city_zone = unary_union([metric(shape(f["geometry"])) for f in zoning["features"]
                              if f.get("properties", {}).get("LANDUSE") == "商業區"])
+    excluded_zones = unary_union([metric(shape(f["geometry"])) for f in zoning["features"]
+                                  if f.get("properties", {}).get("LANDUSE") not in (None, "商業區")])
+    safe_city_zone = city_zone.difference(excluded_zones).buffer(-1)
     red_mask = unary_union([metric(shape(f["geometry"])) for f in red_scope["features"]])
     if city_zone.is_empty or red_mask.is_empty:
         raise ValueError("Commercial and registered red masks are required")
@@ -86,26 +89,29 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
             continue
         commercial_share = core.intersection(city_zone).area / core.area
         red_share = core.intersection(red_mask).area / core.area
-        if commercial_share < 0.98 or red_share < 0.95:
+        # Publish the independent OSM inset only if it is wholly within both masks.
+        # Never publish the outer road face or a piece of the municipal geometry.
+        if not safe_city_zone.covers(core) or not red_mask.covers(core):
             continue
-        core_point = core.intersection(city_zone).intersection(red_mask).representative_point()
+        core_point = core.representative_point()
         if core_point.is_empty:
             continue
-        members = [lead for lead, point in lead_points if face.covers(point)]
+        members = [lead for lead, point in lead_points if core.covers(point)]
         indexes = [int(i) for i in building_tree.query(face) if face.covers(building_points[int(i)])] if building_tree else []
         highrise_count = sum(building_highrise[i] for i in indexes)
-        face_lonlat = transform(TO_LONLAT.transform, face)
+        face_lonlat = transform(TO_LONLAT.transform, core)
         center_lonlat = transform(TO_LONLAT.transform, core_point)
         feature = {"type": "Feature", "geometry": mapping(face_lonlat), "properties": {
             "id": "road-" + hashlib.sha256(face.wkb).hexdigest()[:12],
             "status": "road_walk_pending_field_and_plan_review",
-            "boundary_basis": "osm_road_centerlines_not_cadastral_or_legal_boundary",
+            "boundary_basis": "osm_road_inset_fully_screened_not_cadastral_or_legal_boundary",
             "source": "https://www.openstreetmap.org/copyright",
             "legal_zone_verified": False, "building_form_verified": False,
-            "municipal_map_core_overlap": round(commercial_share, 3),
-            "red_draft_core_overlap": round(red_share, 3),
+            "municipal_map_core_overlap": 1.0,
+            "red_draft_core_overlap": 1.0,
+            "screened_geometry_rule": "whole_osm_inset_inside_commercial_with_1m_margin_and_red_mask",
             "approx_road_block_area_m2": round(face.area, 1),
-            "approx_commercial_core_area_m2": round(core.intersection(city_zone).area, 1),
+            "approx_commercial_core_area_m2": round(core.area, 1),
             "land_screening_basis": "road_block_and_municipal_commercial_core_not_parcel_area",
             "known_apartment_or_highrise_count": highrise_count,
             "osm_building_count": len(indexes),
@@ -118,7 +124,7 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
             "longitude": round(center_lonlat.x, 7), "latitude": round(center_lonlat.y, 7),
             "field_checklist": ["沿街確認透天或街屋是否連續", "確認實際出入口與臨路",
                                 "核對商業區邊界及地號", "記錄是否值得二次調查"],
-            "disclaimer": "OSM 道路圍出的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證"}}
+            "disclaimer": "OSM 道路內縮且整片通過商業區與紅區篩選的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證"}}
         eligible.append((feature, core_point))
     excluded_highrise_faces = sum(item[0]["properties"]["known_apartment_or_highrise_count"] > 0
                                  for item in eligible)
@@ -148,4 +154,4 @@ def build_road_survey(zoning, red_scope, buildings, roads, leads, anchor,
                            "land_candidate_faces": len(land_candidates),
                            "excluded_highrise_faces": excluded_highrise_faces,
                            "selected_stops": len(selected),
-                           "sampling_rule": "10 m road-edge inset; >=98% municipal-map commercial and >=95% registered red draft; no official geometry published"}}
+                           "sampling_rule": "10 m road-edge inset; entire inset inside commercial mask with 1 m margin and entire red draft; no official geometry published"}}

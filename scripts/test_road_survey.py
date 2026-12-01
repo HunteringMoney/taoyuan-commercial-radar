@@ -1,6 +1,6 @@
 import unittest
 
-from shapely.geometry import Point, box, mapping
+from shapely.geometry import Point, box, mapping, shape
 from shapely.ops import transform
 
 from road_survey import TO_LONLAT, build_road_survey, metric
@@ -64,6 +64,20 @@ class RoadSurveyTests(unittest.TestCase):
         self.assertFalse(any(f["properties"]["lead_count"] for f in plan["features"]))
         self.assertTrue(all(f["properties"]["known_apartment_or_highrise_count"] == 0
                             for f in plan["features"]))
+
+    def test_road_edge_and_residential_sliver_are_not_published(self):
+        center = metric(self.anchor)
+        # A thin non-commercial strip inside an otherwise commercial road face.
+        strip = box(center.x+11, center.y+20, center.x+12, center.y+80)
+        self.zoning["features"].append(collection(self.meters(strip), "住宅區")["features"][0])
+        plan = build_road_survey(self.zoning, self.red, {"elements": []},
+                                 self.roads, self.leads, self.anchor)
+        for feature in plan["features"]:
+            geom = metric(shape(feature["geometry"]))
+            self.assertFalse(geom.intersects(strip))
+            self.assertLess(geom.area, 10000)
+            self.assertEqual(feature["properties"]["municipal_map_core_overlap"], 1)
+        self.assertFalse(any(f["properties"]["lead_count"] for f in plan["features"]))
 
     def test_sparse_roads_fail_closed(self):
         with self.assertRaisesRegex(ValueError, "too sparse"):

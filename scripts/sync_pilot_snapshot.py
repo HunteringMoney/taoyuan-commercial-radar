@@ -76,7 +76,7 @@ def sync(result_path, report_path, docs_dir):
         road_plan = data.get("road_survey") or {}
         road_stops = road_plan.get("features")
         if (road_plan.get("type") != "FeatureCollection" or road_plan.get("license") != "ODbL; © OpenStreetMap contributors"
-                or not isinstance(road_stops, list) or not 1 <= len(road_stops) <= 5):
+                or not isinstance(road_stops, list) or not 0 <= len(road_stops) <= 5):
             raise ValueError("Road-bounded visit plan missing or invalid")
         point_check = data.get("road_survey_point_crosscheck") or {}
         if point_check.get("checked_block_count") != len(road_stops) or point_check.get("legal_verification") is not False:
@@ -87,14 +87,15 @@ def sync(result_path, report_path, docs_dir):
             if geom.is_empty or not geom.is_valid or geom.geom_type not in ("Polygon", "MultiPolygon"):
                 raise ValueError("Road visit polygon invalid")
             if (props.get("visit_order") != rank or props.get("status") != "road_walk_pending_field_and_plan_review"
-                    or props.get("boundary_basis") != "osm_road_centerlines_not_cadastral_or_legal_boundary"
+                    or props.get("boundary_basis") != "osm_road_inset_fully_screened_not_cadastral_or_legal_boundary"
                     or props.get("source") != "https://www.openstreetmap.org/copyright"):
                 raise ValueError("Road visit source or order invalid")
             if props.get("legal_zone_verified") is not False or props.get("building_form_verified") is not False:
                 raise ValueError("Road visit wrongly claims verification")
             if props.get("visit_type") not in {"screened_building_lead", "data_gap_sample"}:
                 raise ValueError("Road visit type invalid")
-            if not 0.98 <= props.get("municipal_map_core_overlap", 0) <= 1 or not 0.95 <= props.get("red_draft_core_overlap", 0) <= 1:
+            if (props.get("municipal_map_core_overlap") != 1 or props.get("red_draft_core_overlap") != 1
+                    or props.get("screened_geometry_rule") != "whole_osm_inset_inside_commercial_with_1m_margin_and_red_mask"):
                 raise ValueError("Road visit crosses excluded zone")
             if not set(props.get("lead_ids") or []) <= lead_ids:
                 raise ValueError("Road visit references unknown building lead")

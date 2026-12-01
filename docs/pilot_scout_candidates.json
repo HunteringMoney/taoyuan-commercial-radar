@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:03:24.502935+00:00",
+  "generated_at": "2026-12-01T02:17:56.312408+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -259,7 +259,19 @@
           "disclaimer": "OSM 道路內縮且整片通過商業區與紅區篩選的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 1,
           "visit_type": "data_gap_sample",
-          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查",
+          "cadastral_precheck": {
+            "status": "partial_map_precheck",
+            "parcel_intersection_count": 62,
+            "checked_parcel_count": 6,
+            "wholly_commercial_count": 6,
+            "contained_commercial_count": 2,
+            "approx_contained_commercial_area_m2": 190.0,
+            "adjacent_pairs": 0,
+            "legal_verification": false,
+            "source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
+            "intersection_response_sha256": "70a5cd34a85f8f33a87204f10109d66764cdd0a8f6a2a812cf52a392403f1260"
+          }
         }
       },
       {
@@ -359,7 +371,19 @@
           "disclaimer": "OSM 道路內縮且整片通過商業區與紅區篩選的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 2,
           "visit_type": "data_gap_sample",
-          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查",
+          "cadastral_precheck": {
+            "status": "partial_map_precheck",
+            "parcel_intersection_count": 73,
+            "checked_parcel_count": 6,
+            "wholly_commercial_count": 6,
+            "contained_commercial_count": 0,
+            "approx_contained_commercial_area_m2": 0,
+            "adjacent_pairs": 0,
+            "legal_verification": false,
+            "source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
+            "intersection_response_sha256": "6ac6b801ebc8c4ba91e8bb6c3b6068f07b36e068e28e8fd3e9d570d19c827c62"
+          }
         }
       },
       {
@@ -423,7 +447,19 @@
           "disclaimer": "OSM 道路內縮且整片通過商業區與紅區篩選的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 3,
           "visit_type": "data_gap_sample",
-          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查",
+          "cadastral_precheck": {
+            "status": "complete_map_precheck",
+            "parcel_intersection_count": 1,
+            "checked_parcel_count": 1,
+            "wholly_commercial_count": 1,
+            "contained_commercial_count": 0,
+            "approx_contained_commercial_area_m2": 0,
+            "adjacent_pairs": 0,
+            "legal_verification": false,
+            "source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
+            "intersection_response_sha256": "b9fc51bf5fcfaa5413a83c759d5a9a10fcd5a0f3fe677364734365330015ca4b"
+          }
         }
       },
       {
@@ -503,7 +539,19 @@
           "disclaimer": "OSM 道路內縮且整片通過商業區與紅區篩選的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 4,
           "visit_type": "data_gap_sample",
-          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查",
+          "cadastral_precheck": {
+            "status": "partial_map_precheck",
+            "parcel_intersection_count": 37,
+            "checked_parcel_count": 6,
+            "wholly_commercial_count": 6,
+            "contained_commercial_count": 0,
+            "approx_contained_commercial_area_m2": 0,
+            "adjacent_pairs": 0,
+            "legal_verification": false,
+            "source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
+            "intersection_response_sha256": "06b076234b75828cc7852a1d153f958ebefc91e0f58f931d6def1f03dc49ddac"
+          }
         }
       },
       {
@@ -575,7 +623,19 @@
           "disclaimer": "OSM 道路內縮且整片通過商業區與紅區篩選的走訪草圖，非官方街廓、法定分區、地籍基地或開發認證",
           "visit_order": 5,
           "visit_type": "data_gap_sample",
-          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查"
+          "priority_basis": "土地優先：商業區圖台與紅區草稿覆蓋、街廓核心面積；實際地籍與整合條件待查",
+          "cadastral_precheck": {
+            "status": "partial_map_precheck",
+            "parcel_intersection_count": 13,
+            "checked_parcel_count": 6,
+            "wholly_commercial_count": 6,
+            "contained_commercial_count": 1,
+            "approx_contained_commercial_area_m2": 31.6,
+            "adjacent_pairs": 0,
+            "legal_verification": false,
+            "source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
+            "intersection_response_sha256": "4ebe93a0ec6f1d3f80edd89ba7ca26509dbf53c74a04e98512d5632a978709f1"
+          }
         }
       }
     ],
@@ -625,12 +685,17 @@
     ]
   },
   "osm_roads_query": {
-    "endpoint": "https://overpass-api.de/api/interpreter",
+    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
     "query": "[out:json][timeout:45];way[\"highway\"~\"^(residential|living_street|service|unclassified|tertiary|secondary|primary|pedestrian)$\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "d3eb6e281a71228031685c1ae582b730ec5ad4fbea3fcb71f7e310904bc58a78",
-    "osm_timestamp": "2026-12-01T02:02:36Z",
+    "response_sha256": "be74275e202e2d316375a29b06573aa8050a0ed663677edfbc76a7b0de112586",
+    "osm_timestamp": "2026-11-29T21:21:19Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": []
+    "prior_endpoint_errors": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "error": "HTTP Error 502: Bad Gateway"
+      }
+    ]
   },
   "official_query": {
     "map_url": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
@@ -652,8 +717,8 @@
   "osm_query": {
     "endpoint": "https://overpass-api.de/api/interpreter",
     "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "bf5d22915a9ff6c797c93a17e48a030d264a551e6a26b8848dc6226967bb4c9e",
-    "osm_timestamp": "2026-12-01T02:01:33Z",
+    "response_sha256": "bee23cd24cca22dd28161587b7b269d7c8b7d4aae6fa0a93ff0fb64faf63d421",
+    "osm_timestamp": "2026-12-01T02:16:48Z",
     "license": "ODbL; © OpenStreetMap contributors",
     "prior_endpoint_errors": []
   }

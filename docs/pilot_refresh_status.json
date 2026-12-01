@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-01T02:13:43.727584+00:00",
-  "status": "failed_closed",
-  "candidate_count": null,
-  "visit_stop_count": null,
+  "checked_at": "2026-12-01T02:17:06.588798+00:00",
+  "status": "provisional_candidates_updated",
+  "candidate_count": 2,
+  "visit_stop_count": 5,
   "official_verified_targets": 0,
-  "error": "<urlopen error timed out>",
-  "last_candidate_generated_at": "2026-12-01T02:03:24.502935+00:00"
+  "error": null,
+  "last_candidate_generated_at": "2026-12-01T02:17:56.312408+00:00"
 }

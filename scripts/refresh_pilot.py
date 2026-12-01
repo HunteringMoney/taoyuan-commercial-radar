@@ -196,12 +196,18 @@ def survey_cadastral_precheck(plan, opener=None, token=None, query=official_quer
             for row in rows:
                 section = str(row.get("SecNo", "")).strip()
                 raw = str(row.get("LandNo", "")).strip()
-                if row.get("DistName") != "桃園區" or not re.fullmatch(r"\\d{4}", section):
+                if row.get("DistName") != "桃園區" or not re.fullmatch(r"\d{4}", section):
                     raise ValueError("Unexpected cadastral section or district")
                 parts = raw.split("-")
-                if len(parts) != 2 or not all(re.fullmatch(r"\\d{1,4}", part) for part in parts):
+                if re.fullmatch(r"\d{8}", raw):
+                    land = raw
+                elif len(parts) == 2 and all(re.fullmatch(r"\d{1,4}", part) for part in parts):
+                    land = "".join(part.zfill(4) for part in parts)
+                elif re.fullmatch(r"\d{1,4}", raw):
+                    land = raw.zfill(4) + "0000"
+                else:
                     raise ValueError("Unexpected cadastral land number")
-                ids.add((section, "".join(part.zfill(4) for part in parts)))
+                ids.add((section, land))
             result["parcel_intersection_count"] = len(ids)
             result["intersection_response_sha256"] = digest
             contained = []

@@ -1,9 +1,9 @@
 {
-  "checked_at": null,
+  "checked_at": "2026-12-01T02:13:43.727584+00:00",
   "status": "failed_closed",
   "candidate_count": null,
   "visit_stop_count": null,
   "official_verified_targets": 0,
-  "error": "pilot refresh did not produce a report",
+  "error": "<urlopen error timed out>",
   "last_candidate_generated_at": "2026-12-01T02:03:24.502935+00:00"
 }

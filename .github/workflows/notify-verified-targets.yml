@@ -1,35 +1,6 @@
-name: 桃園商業區土地獵人｜新目標通知
+name: 桃園土地雷達｜手動更新
 
 on:
-  push:
-    paths:
-      - 'scripts/probe_official_gis.py'
-      - 'scripts/integration_scoring.py'
-      - 'scripts/pilot_zoning_codes.py'
-      - 'scripts/validate_official_commercial_boundary.py'
-      - 'scripts/test_boundary.py'
-      - 'scripts/discover_official_map.py'
-      - 'scripts/inspect_official_planning_service.py'
-      - 'scripts/candidate_discovery.py'
-      - 'scripts/test_candidate_discovery.py'
-      - 'scripts/pilot_georeference.py'
-      - 'scripts/test_pilot_georeference.py'
-      - 'scripts/test_pilot_scout.py'
-      - 'scripts/pilot_scout.py'
-      - 'scripts/road_survey.py'
-      - 'scripts/test_road_survey.py'
-      - 'scripts/notify_verified_targets.py'
-      - 'scripts/probe_official_network.py'
-      - 'scripts/refresh_pilot.py'
-      - 'scripts/test_refresh_pilot.py'
-      - 'scripts/sync_pilot_snapshot.py'
-      - 'scripts/test_sync_pilot_snapshot.py'
-      - 'config/pilot_scope.json'
-      - 'docs/index.html'
-      - '.github/workflows/notify-verified-targets.yml'
-  schedule:
-    # Taiwan time 09:00 (UTC+8); scheduled Actions may be delayed.
-    - cron: "0 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -42,7 +13,7 @@ concurrency:
 
 jobs:
   notify:
-    name: 檢查已驗證新目標（無新目標不發通知）
+    name: 手動重新掃描土地及地籍
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -103,7 +74,6 @@ jobs:
       - name: Inspect official UPGIS zoning layer service
         run: python scripts/inspect_official_planning_service.py
       - name: Diagnose official GIS network path
-        if: github.event_name != 'schedule'
         run: python scripts/probe_official_network.py
       - name: Refresh provisional pilot from official map and OSM
         run: python scripts/refresh_pilot.py --output "$RUNNER_TEMP/pilot_scout_candidates.json" --report "$RUNNER_TEMP/pilot_refresh_report.json"

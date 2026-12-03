@@ -12,14 +12,14 @@ h2{font-size:18px;margin:0 0 8px}.muted{font-size:12px;line-height:1.5}p{margin:
 #survey_map{height:275px!important}#survey_blocks{display:grid;gap:10px}.station-card{border:1px solid #dae7df!important;border-radius:12px;padding:12px!important;background:white}.station-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.station-head strong{font-size:17px}.station-status{background:#edf3ef;color:#49665a;border-radius:6px;padding:4px 7px;font-size:11px}
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.metric{background:#f4f8f5;border-radius:9px;padding:10px}.metric small{display:block;color:#677b72;font-size:12px}.metric b{display:block;font-size:21px;line-height:1.3}.metric b span{font-size:12px;font-weight:500}
 .station-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.station-actions button:first-child{grid-column:auto}.station-actions a{text-align:center}.station-actions button{width:100%}.warning[data-cadastral-results]{margin:10px 0;background:#edf6ef;padding:10px}.warning[data-cadastral-results] button{min-height:36px;padding:6px 8px;font-size:12px}.warning strong{font-size:14px}
-.section-summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:15px;font-weight:700;padding:4px 0}.section-summary span{font-weight:400;color:#677b72;font-size:12px}.summary-panel[open] .section-summary{margin-bottom:8px}
+.parcel-precheck{margin:10px 0;padding:10px;border:1px solid #bad9cb;border-radius:9px;background:#fff}.parcel-precheck ol{padding-left:20px}.parcel-precheck li{margin:5px 0;overflow-wrap:anywhere}.section-summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:15px;font-weight:700;padding:4px 0}.section-summary span{font-weight:400;color:#677b72;font-size:12px}.summary-panel[open] .section-summary{margin-bottom:8px}
 @media(min-width:650px){#survey_blocks{grid-template-columns:1fr 1fr}.station-card:has([data-cadastral-results]:not([hidden])){grid-column:1/-1}#survey_map{height:360px!important}.station-actions button:first-child{grid-column:auto}.station-actions{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><small>TAOYUAN · COMMERCIAL RADAR</small><h1>桃園商業區土地獵人</h1><span class="tag">測試版｜線索待查</span><p>桃園區商業區 · 土地優先走訪</p></header>
 <main><div class="stats"><div class="panel"><div class="muted">正式驗證候選目標</div><div id="count" class="number">0</div></div><div class="panel"><div class="muted">個人待勘查紀錄</div><div id="todo" class="number">0</div></div></div>
 <section class="panel"><div class="toolbar"><div><strong>土地名單 · 手動更新</strong><p class="muted" id="manual_refresh_status">最近成功掃描：讀取中……</p></div><a class="action-link" href="https://github.com/HunteringMoney/taoyuan-commercial-radar/actions/workflows/notify-verified-targets.yml" target="_blank" rel="noopener">手動更新 ↗</a></div><details class="details"><summary>更新方式與資料狀態</summary><p class="muted">登入 GitHub，按 Run workflow 並選 main。更新成功後重新整理此頁；本頁不會自動掃描。個人勘查紀錄保留於本裝置。</p><div class="warning">本系統為土地預查。住宅區及無法確認分區者不得列入正式開發名單，仍須核對最新法定計畫及地籍。</div><p class="muted" id="updated">正式名單：尚未產生</p><a href="https://urplanning.tycg.gov.tw/gisMap/" target="_blank" rel="noopener">市府都市計畫圖台 ↗</a></details></section>
 <details class="panel summary-panel"><summary class="section-summary">正式驗證名單 <span>點開查看</span></summary><input id="search" placeholder="搜尋開發位置"><div id="targets"><p class="muted">目前沒有通過官方分區查核的候選目標。</p></div></details>
-<section class="panel"><h2>待複核走訪街廓 <span id="block_count" class="tag">0 處</span></h2><p class="muted">先看地圖，再選一站查詢全部地籍。</p><details class="details"><summary>篩選規則、圖資及 Foundi 說明</summary><p class="muted">土地優先，依市府商業區覆蓋、紅區草稿覆蓋與街廓核心面積初篩；排除已知公寓／高樓標記。道路內縮 10 公尺的範圍並非地籍或法定分區。</p><p class="muted" id="road_diagnostic"></p><p class="muted">官方相交清單為主。Foundi 定位搜尋 300 公尺且最多顯示 300 筆；「商業區＋獨棟」可能漏掉相鄰土地，僅供選用。每筆土地分區、地籍及開發可行性仍待查。</p></details><div id="survey_map" style="height:300px;border-radius:10px;background:#e4eee7;margin-bottom:10px"></div><div id="survey_blocks"><p class="muted">讀取勘查區塊中……</p></div></section>
+<section class="panel"><h2>待複核走訪街廓 <span id="block_count" class="tag">0 處</span></h2><p class="muted">站號只供定位，不是出門優先順序。查地籍後先看相鄰地號草案，再決定要不要現勘。</p><details class="details"><summary>篩選規則、圖資及 Foundi 說明</summary><p class="muted">土地優先，依市府商業區覆蓋、紅區草稿覆蓋與街廓核心面積初篩；排除已知公寓／高樓標記。道路內縮 10 公尺的範圍並非地籍或法定分區。</p><p class="muted" id="road_diagnostic"></p><p class="muted">官方相交清單為主。Foundi 定位搜尋 300 公尺且最多顯示 300 筆；「商業區＋獨棟」可能漏掉相鄰土地，僅供選用。每筆土地分區、地籍及開發可行性仍待查。</p></details><div id="survey_map" style="height:300px;border-radius:10px;background:#e4eee7;margin-bottom:10px"></div><div id="survey_blocks"><p class="muted">讀取勘查區塊中……</p></div></section>
 <details class="panel summary-panel"><summary class="section-summary">建物輔助線索 <span id="pilot_count">0 筆</span></summary><p class="muted" id="pilot_status">讀取掃描狀態中……</p><div id="pilot_leads"><p class="muted">尚無可顯示的待查線索。</p></div><p class="muted">依 OSM 小型建物輪廓初篩。實際透天、屋齡、地籍與可開發性均待查。© OpenStreetMap contributors（ODbL）。</p></details>
 <section class="panel"><h2>我的街廓勘查紀錄</h2><p class="muted">僅存本裝置；勿填地主姓名或聯絡方式。</p><p class="muted" id="precheck_stats">尚無出門前預查決定。</p><p class="muted" id="field_stats">尚無現勘結果。</p>
 <details class="details"><summary>手動新增勘查紀錄</summary><label>地址或街廓</label><input id="address" placeholder="例如：桃園區○○街附近">
@@ -29,7 +29,7 @@ h2{font-size:18px;margin:0 0 8px}.muted{font-size:12px;line-height:1.5}p{margin:
 <label>現勘判斷</label><select id="outcome"><option>未判斷</option><option>值得二查</option><option>不適合</option><option>沒有透天</option></select>
 <label>預查依據與現勘備註</label><textarea id="note" rows="2" placeholder="記錄 Foundi 線索、官方待核事項與現勘觀察；勿填地主資料"></textarea>
 <button id="add">新增紀錄</button></details><p><button id="export" class="alt">匯出 JSON 備份</button></p><div id="notes"></div></section>
-<footer class="muted">土地獵人 v0.6 · 官方土地使用分區以主管機關資料為準</footer></main>
+<footer class="muted">土地獵人 v0.7 · 官方土地使用分區以主管機關資料為準</footer></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 const $=id=>document.getElementById(id),key="commercial-radar-notes-v1";let notes=[];try{notes=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(notes))notes=[]}catch(e){notes=[]}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -73,6 +73,91 @@ function parcelQueryUrl(feature,relation,format,geometry){
   const rings=feature.geometry.type==="Polygon"?feature.geometry.coordinates:feature.geometry.coordinates.flat();
   return "https://urbandatasrv.tycg.gov.tw/server/rest/services/TY_UPGIS/TYMap_SDE/MapServer/1/query?"+new URLSearchParams({geometry:JSON.stringify({rings}),geometryType:"esriGeometryPolygon",inSR:"4326",outSR:"4326",spatialRel:relation,outFields:"section,LANDNO8,sc",returnGeometry:geometry?"true":"false",f:format}).toString();
 }
+
+function parcelPrecheckGroups(rows){
+  // Local equirectangular metres near Taoyuan, preserving shared straight edges.
+  // No owner data, no requests, no changes to the official target list.
+  const eps=0.001, rad=Math.PI/180, metre=6371008.8*rad;
+  const xy=([lon,lat])=>[(lon-121.31)*metre*Math.cos(25*rad),(lat-25)*metre];
+  const cross=(a,b)=>a[0]*b[1]-a[1]*b[0], dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  function parseGeometry(g){
+    if(!g||!["Polygon","MultiPolygon"].includes(g.type))return null;
+    const polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+    if(!Array.isArray(polys)||!polys.length)return null;
+    let area=0, segments=[];
+    for(const poly of polys){
+      if(!Array.isArray(poly)||!poly.length)return null;
+      for(let j=0;j<poly.length;j++){
+        const ring=poly[j];
+        if(!Array.isArray(ring)||ring.length<4||ring.some(p=>!Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])||Math.abs(p[0]-121.31)>.1||Math.abs(p[1]-25)>.1))return null;
+        if(ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])return null;
+        const points=ring.map(xy), origin=points[0];
+        let signed=0;
+        for(let i=1;i<points.length;i++)signed+=cross(sub(points[i-1],origin),sub(points[i],origin))/2;
+        if(!Number.isFinite(signed)||Math.abs(signed)<=eps)return null;
+        area+=(j===0?1:-1)*Math.abs(signed);
+        // Interior on the left of exterior segments. Leave out hole edges:
+        // an enclosed parcel is not treated as a street-side combination.
+        if(j===0)for(let i=1;i<points.length;i++){
+          const a=points[i-1], b=points[i];
+          if(Math.hypot(...sub(b,a))>eps)segments.push(signed>0?[a,b]:[b,a]);
+        }
+      }
+    }
+    return area>eps?{area,segments}:null;
+  }
+  const contained=rows.filter(r=>r.contained===true);
+  const geometries=contained.map(row=>({id:row.id,...parseGeometry(row.feature?.geometry)}));
+  if(geometries.some(r=>!r.segments))return {status:"invalid_geometry",groups:[]};
+  function shared(a,b){
+    for(const [v,w] of a)for(const [x,y] of b){
+      const edge=sub(w,v), other=sub(y,x), len=Math.hypot(...edge);
+      if(dot(edge,other)>=0)continue;
+      const rx=sub(x,v), ry=sub(y,v);
+      if(Math.abs(cross(edge,rx))>eps*len||Math.abs(cross(edge,ry))>eps*len)continue;
+      const t0=dot(edge,rx)/len,t1=dot(edge,ry)/len;
+      if(Math.min(len,Math.max(t0,t1))-Math.max(0,Math.min(t0,t1))>0.5)return true;
+    }
+    return false;
+  }
+  const groupIndex=geometries.map((_,i)=>i);
+  function root(i){while(groupIndex[i]!==i){groupIndex[i]=groupIndex[groupIndex[i]];i=groupIndex[i]}return i}
+  for(let i=0;i<geometries.length;i++)for(let j=i+1;j<geometries.length;j++){
+    if(shared(geometries[i].segments,geometries[j].segments))groupIndex[root(j)]=root(i);
+  }
+  const grouped=new Map();
+  geometries.forEach((g,i)=>{const k=root(i), group=grouped.get(k)||{ids:[],areaM2:0};group.ids.push(g.id);group.areaM2+=g.area;grouped.set(k,group)});
+  const groups=[...grouped.values()].filter(g=>g.ids.length>=2).sort((a,b)=>b.areaM2-a.areaM2||a.ids[0].localeCompare(b.ids[0]));
+  return {status:"map_geometry_only",groups};
+}
+
+function parcelPrecheckPanel(rows,containedKnown){
+  const box=document.createElement("div");box.className="parcel-precheck";
+  const heading=document.createElement("strong");heading.textContent="出門前複篩｜相鄰地號草案";box.append(heading);
+  const detail=document.createElement("p");detail.className="muted";box.append(detail);
+  if(!containedKnown){detail.textContent="待補查：市府圖台未確認哪些地號整筆位於範圍，不計算相鄰組合。";return box}
+  const result=parcelPrecheckGroups(rows);
+  if(result.status!=="map_geometry_only"){detail.textContent="待補查：地籍圖形不完整，暫不計算組合。";return box}
+  if(!result.groups.length){detail.textContent="這個街廓的篩選範圍內，未找到兩筆以上整筆在內且有共邊的地號。部分跨界地號未納入，不代表整條街無法整合。";return box}
+  detail.textContent="找到 "+result.groups.length+" 組圖形相鄰草案，最多顯示兩組。先核對各筆法定分區及建築線，再決定是否現勘。";
+  const list=document.createElement("ol");box.append(list);
+  for(const group of result.groups.slice(0,2)){
+    const item=document.createElement("li");
+    item.textContent=group.ids.join("、")+"｜地籍圖形面積加總約 "+(group.areaM2*.3025).toLocaleString("zh-TW",{maximumFractionDigits:1})+" 坪";
+    list.append(item);
+  }
+  const caution=document.createElement("p");caution.className="muted";
+  caution.textContent="僅比較整筆位於範圍的地號。坪數為圖形估算，非登記面積；臨路、法定分區、建物型態與屋齡均未確認。";
+  box.append(caution);return box;
+}
+
+function precheckSnapshotLabel(pre){
+  if(pre?.status==="partial_map_precheck")return "待補查｜只抽查 "+pre.checked_parcel_count+"／"+pre.parcel_intersection_count+" 筆地號";
+  if(pre?.status==="complete_map_precheck"&&pre.adjacent_pairs===0)return "待複篩｜上次初查未找到相鄰組";
+  if(pre?.status==="complete_map_precheck")return "待核對｜尚未確認法定分區";
+  return "待補查｜缺完整地籍資料";
+}
 async function loadCadastralMap(feature,button){
   const p=feature.properties, panel=button.closest("article").querySelector("[data-cadastral-results]");
   const generation=++cadastralRequest;activeCadastralBlock=p.id;
@@ -95,11 +180,11 @@ async function loadCadastralMap(feature,button){
     }).sort((a,b)=>a.id.localeCompare(b.id,"zh-TW",{numeric:true}));
     if(new Set(rows.map(r=>r.id)).size!==rows.length)throw Error("地籍清單存在重複圖形");
     const containedIds=new Set((containedData?.features||[]).map(f=>String(f.attributes?.section)+"/"+String(f.attributes?.LANDNO8)));
-    const containedKnown=Array.isArray(containedData?.features)&&!containedData.exceededTransferLimit&&[...containedIds].every(id=>rows.some(r=>String(r.feature.properties.section)+"/"+String(r.feature.properties.LANDNO8)===id));
+    const containedKnown=Array.isArray(containedData?.features)&&!containedData.exceededTransferLimit&&containedIds.size===containedData.features.length&&[...containedIds].every(id=>rows.some(r=>String(r.feature.properties.section)+"/"+String(r.feature.properties.LANDNO8)===id));
     rows.forEach(r=>r.contained=containedKnown?containedIds.has(String(r.feature.properties.section)+"/"+String(r.feature.properties.LANDNO8)):null);
     panel.textContent="";
     const title=document.createElement("strong");title.textContent="市府地籍相交清單："+rows.length+" 筆（完整清單數已核對）"+(containedKnown?"；整筆位於範圍 "+containedIds.size+" 筆":"；完整性待查");panel.append(title);
-    const notice=document.createElement("p");notice.className="muted";notice.textContent="🟢 整筆位於範圍　🔵 部分相交／待查。逐筆分區及整合性仍待查。";panel.append(notice);
+    const notice=document.createElement("p");notice.className="muted";notice.textContent="🟢 整筆位於範圍　🔵 部分相交／待查。逐筆分區及整合性仍待查。";panel.append(notice,parcelPrecheckPanel(rows,containedKnown));
     const list=document.createElement("div");list.style.cssText="display:flex;flex-wrap:wrap;gap:6px";
     const layers=new Map();
     for(const row of rows){
@@ -134,9 +219,9 @@ function showRoadSurvey(plan,roadObservations=[]){
     const observation=roadObservations.find(o=>o.block_id===p.id&&JSON.stringify(o.geometry?.coordinates)===JSON.stringify(f.geometry?.coordinates));
     const parcelCount=p.cadastral_precheck?.parcel_intersection_count??observation?.intersecting_cadastral_geometry_count;
     const ping=p.approx_commercial_core_area_m2!=null&&Number.isFinite(Number(p.approx_commercial_core_area_m2))?(Number(p.approx_commercial_core_area_m2)*0.3025).toLocaleString("zh-TW",{minimumFractionDigits:1,maximumFractionDigits:1}):"待查";
-    return '<article class="station-card"><div class="station-head"><strong>第 '+esc(p.visit_order)+' 站'+(p.id==="road-0862dc804fcd"?'｜莒光街':'')+'</strong><span class="station-status">分區待核</span></div>'+
+    return '<article class="station-card"><div class="station-head"><strong>第 '+esc(p.visit_order)+' 站'+(p.id==="road-0862dc804fcd"?'｜莒光街':'')+'</strong><span class="station-status">'+esc(precheckSnapshotLabel(p.cadastral_precheck))+'</span></div>'+
       '<div class="metrics"><div class="metric"><small>街廓核心（非地籍）</small><b>'+esc(ping)+' <span>坪</span></b></div><div class="metric"><small>相交地籍（上次）</small><b>'+esc(parcelCount??"待查")+' <span>筆</span></b></div></div>'+
-      '<div class="station-actions"><button type="button" data-cadastral="'+esc(p.id)+'">查詢全部相交地籍</button><button class="alt" data-focus="'+esc(p.id)+'">放大街廓</button><button class="alt" data-plan="'+esc(p.id)+'">加入我的勘查</button><a class="action-link" target="_blank" rel="noopener" href="'+foundiUrl+'" >Foundi ↗</a></div>'+
+      '<div class="station-actions"><button type="button" data-cadastral="'+esc(p.id)+'">查地籍與相鄰組合</button><button class="alt" data-focus="'+esc(p.id)+'">放大街廓</button><button class="alt" data-plan="'+esc(p.id)+'">加入我的勘查</button><a class="action-link" target="_blank" rel="noopener" href="'+foundiUrl+'" >Foundi ↗</a></div>'+
       '<div class="warning" data-cadastral-results hidden></div>'+
       '<details class="details"><summary>詳細資料與其他查詢</summary><p class="muted">'+esc(stopReviewLabel(p))+'；街廓商業區圖台覆蓋 '+esc(Math.round(Number(p.municipal_map_core_overlap)*100))+'%。核心坪數並非地籍面積。</p>'+
       '<p class="muted">定位：'+lat.toFixed(7)+', '+lon.toFixed(7)+' · OSM 建物輪廓 '+esc(p.osm_building_count)+' 個 · 小型建物線索 '+esc(p.lead_count)+' 處 · 公寓／高樓標記 '+esc(p.known_apartment_or_highrise_count)+' 處</p>'+
@@ -147,7 +232,7 @@ function showRoadSurvey(plan,roadObservations=[]){
   }).join(""):'<p class="muted">本輪沒有通過道路街廓與商業區試驗篩選的走訪區塊。</p>';
   $("survey_blocks").querySelectorAll("[data-cadastral]").forEach(b=>b.onclick=()=>{const f=stops.find(f=>f.properties.id===b.dataset.cadastral);if(f)loadCadastralMap(f,b)});
   $("survey_blocks").querySelectorAll("[data-focus]").forEach(b=>b.onclick=()=>{let selected=surveyLayers[b.dataset.focus];if(activeCadastralBlock&&activeCadastralBlock!==b.dataset.focus){cadastralRequest++;activeCadastralBlock=null;if(cadastralLayer&&surveyMap){surveyMap.removeLayer(cadastralLayer);cadastralLayer=null}document.querySelectorAll("[data-cadastral-results]").forEach(el=>{el.hidden=true;el.textContent=""})}if(selected&&surveyMap){surveyMap.fitBounds(selected.getBounds().pad(0.5),{maxZoom:18});selected.openPopup();$("survey_map").scrollIntoView({behavior:"smooth",block:"center"})}});
-  $("survey_blocks").querySelectorAll("[data-plan]").forEach(b=>{if(notes.some(n=>n.plan_id===b.dataset.plan))b.disabled=true;b.onclick=()=>{let p=stops.find(f=>f.properties.id===b.dataset.plan)?.properties;if(!p||notes.some(n=>n.plan_id===p.id))return;notes.unshift({id:String(Date.now()),plan_id:p.id,address:p.latitude+","+p.longitude,zone:"尚未核對",precheck:"未預查",status:"待勘查",outcome:"未判斷",note:"第 "+p.visit_order+" 站｜"+p.priority_basis});save();b.disabled=true}})
+  $("survey_blocks").querySelectorAll("[data-plan]").forEach(b=>{if(notes.some(n=>n.plan_id===b.dataset.plan))b.disabled=true;b.onclick=()=>{let p=stops.find(f=>f.properties.id===b.dataset.plan)?.properties;if(!p||notes.some(n=>n.plan_id===p.id))return;notes.unshift({id:String(Date.now()),plan_id:p.id,address:p.latitude+","+p.longitude,zone:"尚未核對",precheck:"待補查",status:"需查證",outcome:"未判斷",note:"第 "+p.visit_order+" 站｜"+p.priority_basis});save();b.disabled=true}})
 }
 function showBlocks(data,roadObservations=[]){if(data.road_survey?.features){showRoadSurvey(data.road_survey,roadObservations);return}let blocks=(data.survey_blocks?.features||[]).filter(f=>f.type==="Feature"&&f.geometry&&f.properties?.status==="field_survey_area_pending_plan_and_form_review"&&f.properties.legal_zone_verified===false&&f.properties.building_form_verified===false&&Number.isFinite(Number(f.properties.latitude))&&Number.isFinite(Number(f.properties.longitude)));drawSurveyMap(blocks);$("block_count").textContent=blocks.length+" 處";$("survey_blocks").innerHTML=blocks.length?blocks.map(f=>{let p=f.properties,lat=Number(p.latitude),lon=Number(p.longitude),url="https://www.openstreetmap.org/?mlat="+lat.toFixed(7)+"&mlon="+lon.toFixed(7)+"#map=18/"+lat.toFixed(7)+"/"+lon.toFixed(7);return '<article><strong>第 '+esc(p.visit_order)+' 站｜走訪區塊草稿</strong><p class="muted">定位：'+lat.toFixed(7)+', '+lon.toFixed(7)+' · 區內待查建物輪廓 '+esc(p.building_footprint_count)+' 個</p><p>先走訪理由：'+esc(p.priority_basis)+'</p><p class="muted">現場看：'+esc((p.field_checklist||[]).join('；'))+'</p><a target="_blank" rel="noopener" href="'+url+'">開啟定位地圖 ↗</a></article>'}).join(""):'<p class="muted">目前沒有足夠資料推薦走訪區塊；不代表其他商業區沒有透天。</p>'}
 function showPilotStatus(){if(pilotGeneratedAt){$("manual_refresh_status").textContent="更新："+taipeiTime(pilotGeneratedAt)+(pilotRefresh&&pilotRefresh.status!=="provisional_candidates_updated"?"；最近一次更新失敗，保留原名單。":" · 手動")}if(pilotRefresh&&pilotRefresh.status!=="provisional_candidates_updated"){$("pilot_status").textContent="最近更新失敗；下方如有線索，為上次成功掃描的資料。最後檢查："+taipeiTime(pilotRefresh.checked_at||"待查");return}if(pilotGeneratedAt){$("pilot_status").textContent="最近掃描（台灣時間）："+taipeiTime(pilotGeneratedAt)+"。僅供現場勘查，不是正式開發基地。"}}

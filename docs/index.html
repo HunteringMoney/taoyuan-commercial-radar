@@ -169,10 +169,21 @@ async function loadCadastralMap(feature,button){
     const countUrl=new URL(url);countUrl.searchParams.set("f","json");countUrl.searchParams.set("returnCountOnly","true");countUrl.searchParams.set("returnGeometry","false");
     const containedUrl=parcelQueryUrl(feature,"esriSpatialRelContains","json",false);
     const [response,countResponse,containedData]=await Promise.all([fetch(url,{cache:"no-store"}),fetch(countUrl,{cache:"no-store"}),fetch(containedUrl,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)]);
-    if(!response.ok||!countResponse.ok)throw Error("圖台暫時無法查詢");
-    const [data,countData]=await Promise.all([response.json(),countResponse.json()]);
+    if(!countResponse.ok)throw Error("圖台暫時無法查詢");
+    let data;
+    const countData=await countResponse.json();
+    try{data=await response.json()}catch(e){data=null}
     if(generation!==cadastralRequest)return;
-    if(data.type!=="FeatureCollection"||!Array.isArray(data.features)||!Number.isInteger(countData.count)||countData.count!==data.features.length||data.exceededTransferLimit)throw Error("回傳清單不完整");
+    const complete=d=>d?.type==="FeatureCollection"&&Array.isArray(d.features)&&Number.isInteger(countData.count)&&countData.count===d.features.length&&!d.exceededTransferLimit;
+    if(!complete(data)){
+      // The city service sometimes rejects the explicit output SR for GeoJSON.
+      // Retry once with the GeoJSON default; still require the same full count.
+      const fallback=new URL(url);fallback.searchParams.delete("outSR");
+      const retry=await fetch(fallback,{cache:"no-store"});
+      if(retry.ok){try{data=await retry.json()}catch(e){data=null}}
+    }
+    if(generation!==cadastralRequest)return;
+    if(!complete(data))throw Error("回傳清單不完整");
     const rows=data.features.map(f=>{
       const a=f.properties||{};
       if(!/^\d{4}$/.test(String(a.section))||!/^\d{8}$/.test(String(a.LANDNO8))||!["Polygon","MultiPolygon"].includes(f.geometry?.type))throw Error("地籍格式無法核對");

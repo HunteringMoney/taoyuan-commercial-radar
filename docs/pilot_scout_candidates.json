@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:17:56.312408+00:00",
+  "generated_at": "2026-12-07T08:17:39.662196+00:00",
   "status": "provisional_real_location_leads_pending_verification",
   "anchor_source": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
   "anchor_parcel": "桃園段中南小段 55-1",
@@ -685,17 +685,12 @@
     ]
   },
   "osm_roads_query": {
-    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+    "endpoint": "https://overpass-api.de/api/interpreter",
     "query": "[out:json][timeout:45];way[\"highway\"~\"^(residential|living_street|service|unclassified|tertiary|secondary|primary|pedestrian)$\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "be74275e202e2d316375a29b06573aa8050a0ed663677edfbc76a7b0de112586",
-    "osm_timestamp": "2026-11-29T21:21:19Z",
+    "response_sha256": "80fe0328a10d22cafc32a31cadd0f2d64d500f7fee04c90bc6e928ee9bb3b8d7",
+    "osm_timestamp": "2026-12-07T08:16:43Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": [
-      {
-        "endpoint": "https://overpass-api.de/api/interpreter",
-        "error": "HTTP Error 502: Bad Gateway"
-      }
-    ]
+    "prior_endpoint_errors": []
   },
   "official_query": {
     "map_url": "https://urplanning.tycg.gov.tw/gisMap/Map.aspx",
@@ -715,11 +710,16 @@
     "legal_verification": "pending_effective_plan_and_reuse_review"
   },
   "osm_query": {
-    "endpoint": "https://overpass-api.de/api/interpreter",
+    "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
     "query": "[out:json][timeout:45];way[\"building\"](24.9821071,121.2972853,25.0091342,121.3269882);out geom;",
-    "response_sha256": "bee23cd24cca22dd28161587b7b269d7c8b7d4aae6fa0a93ff0fb64faf63d421",
-    "osm_timestamp": "2026-12-01T02:16:48Z",
+    "response_sha256": "7473368a89fc1dbbfa814f13ddd7f1f38b93531671e574f8580a4b039c5c87db",
+    "osm_timestamp": "2026-12-06T21:21:20Z",
     "license": "ODbL; © OpenStreetMap contributors",
-    "prior_endpoint_errors": []
+    "prior_endpoint_errors": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "error": "HTTP Error 502: Bad Gateway"
+      }
+    ]
   }
 }
